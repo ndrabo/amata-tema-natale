@@ -1,0 +1,4 @@
+node_modules/
+.compat-out/
+plugin/assets/dist/
+plugin/assets/wasm/

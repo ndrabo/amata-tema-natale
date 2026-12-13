@@ -1,0 +1,14 @@
+# Amata Tema Natale 0.8.3: browser caching for the ephemeris and WebAssembly files
+# (wasm/swisseph.data, wasm/swisseph.wasm, dist/assets/swisseph.wasm, ephe/**/*.se1).
+# The host's W3 Total Cache rules cover .js/.css/.json/.woff2 but not these
+# (application/octet-stream), so they were sent with no Cache-Control at all.
+# 30 days, NOT immutable: these URLs carry no version (the Emscripten loader
+# fetches ../wasm/swisseph.data by a fixed path). Revalidation stays on
+# Last-Modified (answers 304). No ETag on purpose: the host's "-br" ETags never
+# match If-None-Match, so an ETag would turn each revalidation into a full download.
+# Header directives only, inside IfModule: without mod_headers this file does nothing.
+<IfModule mod_headers.c>
+	<FilesMatch "\.(data|wasm|se1)$">
+		Header set Cache-Control "public, max-age=2592000"
+	</FilesMatch>
+</IfModule>

@@ -1,0 +1,686 @@
+/* =====================================================================================================
+   Amata Tema Natale — PRINTABLE READING (0.8.5, "Stampa o salva in PDF")
+   Bundled into birth-chart.css (imported by ui/Print.ts). Four parts, in this order:
+     1. SCREEN — the button and the small panel on the result (the plugin's secondary button style)
+     2. THE PRINT COPY NEVER SHOWS ON SCREEN
+     3. PRINT TOKENS — every visual decision of the printout (colours, type, rules, spacing)
+     4. PRINT STRUCTURE — design's approved design (internal notes
+        print-design-spec.md and assets/print.css, ported class for class onto the tnp-* hooks, spec §10).
+   Units in the print parts are print units (mm, pt): paper has one width, so no clamp() there.
+   Colours in part 4 carry !important on purpose: many themes (Hello does) ship the Boilerplate print reset
+   `* { color:#000 !important; background:transparent !important }`. Grounds, bars and the QR are SVG
+   fills and every rule is a border, so nothing here depends on the browser printing backgrounds.
+   ===================================================================================================== */
+
+/* ---------------- 1. SCREEN: button + panel ---------------- */
+
+.amata-tn-print-bar { display: flex; flex-wrap: wrap; gap: 0.6rem; margin: 0.25rem 0 0; }
+.amata-tn-print-bar--bottom { margin-top: 1.5rem; }
+.amata-tn .amata-tn-print-btn,
+.amata-tn .amata-tn-print-btn:hover,
+.amata-tn .amata-tn-print-btn:focus,
+.amata-tn .amata-tn-print-btn:active {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-height: 44px;
+  padding: 0.6rem 1.15rem;
+  background: var(--amata-tn-surface);
+  border: 1px solid var(--amata-tn-ink-strong);
+  border-radius: 3px;
+  box-shadow: none;
+  font-family: var(--amata-tn-font-body);
+  font-size: 0.92rem;
+  font-weight: 500;
+  line-height: 1.3;
+  color: var(--amata-tn-ink-strong);
+  cursor: pointer;
+  text-transform: none;
+  letter-spacing: 0.01em;
+}
+.amata-tn .amata-tn-print-btn--primary,
+.amata-tn .amata-tn-print-btn--primary:hover,
+.amata-tn .amata-tn-print-btn--primary:focus,
+.amata-tn .amata-tn-print-btn--primary:active { border-width: 2px; padding: calc(0.6rem - 1px) calc(1.15rem - 1px); }
+.amata-tn .amata-tn-print-btn:hover { border-color: #C33E1C; color: #C33E1C; }
+.amata-tn .amata-tn-print-btn:disabled { opacity: 0.6; cursor: progress; }
+.amata-tn .amata-tn-print-btn:focus-visible,
+.amata-tn .amata-tn-print-panel__close:focus-visible,
+.amata-tn .amata-tn-print-panel__name:focus-visible,
+.amata-tn .amata-tn-print-panel__check input:focus-visible {
+  outline: 2px solid var(--amata-tn-ink-strong);
+  outline-offset: 3px;
+}
+
+.amata-tn-print-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  max-width: 34rem;
+  margin: 0.75rem 0 0;
+  padding: 1rem 1.1rem;
+  border: 1px solid var(--amata-tn-line-strong);
+  border-radius: 4px;
+  background: var(--amata-tn-surface);
+}
+.amata-tn-print-panel[hidden] { display: none; }
+.amata-tn-print-panel__field { display: flex; flex-direction: column; gap: 0.3rem; }
+.amata-tn-print-panel__label { font-size: 0.85rem; font-weight: 500; color: var(--amata-tn-ink); }
+.amata-tn .amata-tn-print-panel__name {
+  width: 100%;
+  min-height: 44px;
+  padding: 0.55rem 0.7rem;
+  font: inherit;
+  font-size: 1rem;
+  color: var(--amata-tn-ink);
+  background: var(--amata-tn-surface);
+  border: 1px solid var(--amata-tn-line-strong);
+  border-radius: 3px;
+  box-shadow: none;
+}
+.amata-tn-print-panel__check { display: flex; align-items: center; gap: 0.55rem; min-height: 44px; font-size: 0.9rem; cursor: pointer; }
+.amata-tn-print-panel__check input { width: 1.15rem; height: 1.15rem; margin: 0; accent-color: var(--amata-tn-ink-strong); }
+.amata-tn-print-panel__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.9rem; }
+.amata-tn .amata-tn-print-panel__close,
+.amata-tn .amata-tn-print-panel__close:hover,
+.amata-tn .amata-tn-print-panel__close:focus,
+.amata-tn .amata-tn-print-panel__close:active {
+  min-height: 44px;
+  padding: 0 0.25rem;
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  font-family: var(--amata-tn-font-body);
+  font-size: 0.88rem;
+  font-weight: 500;
+  color: var(--amata-tn-ink-strong);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+  text-transform: none;
+  letter-spacing: 0;
+}
+.amata-tn-print-panel__status { margin: 0; font-size: 0.88rem; color: var(--amata-tn-ink); }
+.amata-tn-print-panel__status:empty { display: none; }
+.amata-tn-print-panel__hint { margin: 0; font-size: 0.8rem; line-height: 1.5; color: var(--amata-tn-ink); }
+
+/* ---------------- 2. THE PRINT COPY NEVER SHOWS ON SCREEN ---------------- */
+
+@media screen {
+  .amata-tn-print { display: none !important; }
+}
+
+/* ---------------- 3. PRINT TOKENS (design spec §3 and §10.1) ---------------- */
+
+.amata-tn-print {
+  /* colour: her live kit only (spec §2, palette lint) */
+  --tnp-ink: #1B1A77;             /* all type on white; cover ground and back band (14.38:1) */
+  --tnp-ink-strong: #1B1A77;
+  --tnp-accent: #E8532E;          /* fills only: engravings (in the files), rules >= 1pt, list dots */
+  --tnp-accent-ink: #C33E1C;      /* small type and thin strokes on white (5.22:1) */
+  --tnp-violet: #6F53B1;          /* wheel only: transit ring, soft aspects */
+  --tnp-violet-30: #B7A9D8;
+  --tnp-muted: #5F5FA0;           /* blue 70%: source lines, notes */
+  --tnp-blue-50: #8D8CBB;
+  --tnp-rule-soft: #BBBAD6;       /* blue 30%: row hairlines */
+  --tnp-paper: #FFFFFF;
+
+  /* type */
+  --tnp-font-display: 'DM Serif Display', Georgia, serif;
+  --tnp-font-body: 'Poppins', system-ui, sans-serif;
+  --tnp-font-symbols: var(--amata-tn-font-symbols, 'Amata TN Symbols', 'Noto Sans Symbols 2', 'Segoe UI Symbol', 'Apple Symbols', serif);
+  --tnp-cover-name-size: 56pt;    /* 44pt from 14 characters, 33pt from 23 (data-fit) */
+  --tnp-name-size: 26pt;          /* page-2 opener and the readings opener */
+  --tnp-back-title-size: 30pt;
+  --tnp-section-title-size: 17pt;
+  --tnp-placement-title-size: 15pt;
+  --tnp-lede-size: 11.5pt;
+  --tnp-body-size: 10pt;
+  --tnp-body-leading: 1.5;
+  --tnp-table-size: 8.5pt;        /* 8pt in the side-by-side tables and the row lists */
+  --tnp-rows-size: 8pt;
+  --tnp-small-size: 7.5pt;
+  --tnp-kicker-size: 7.5pt;       /* cover kicker 11pt */
+  --tnp-th-size: 6.5pt;
+  --tnp-passage-label-size: 6.5pt;
+
+  /* rules: always borders, never backgrounds */
+  --tnp-accent-width: 12mm;
+  --tnp-accent-weight: 1.6pt;
+  --tnp-rule-weight-strong: 0.75pt;
+  --tnp-rule-weight: 0.3pt;
+
+  /* spacing */
+  --tnp-gap-1: 1mm;
+  --tnp-gap-xs: 2mm;
+  --tnp-gap-s: 3mm;
+  --tnp-gap-m: 4.5mm;
+  --tnp-gap-l: 7mm;
+  --tnp-gap-xl: 10mm;
+  --tnp-gutter: 8mm;
+  --tnp-margin-col: 38mm;         /* "Le spiegazioni": the engraving column */
+  --tnp-wheel-width: 160mm;
+  --tnp-qr-size: 46mm;
+}
+
+/* ---------------- 4. PRINT STRUCTURE ---------------- */
+
+/* Pages 2 to the last-but-one: A4, the footer in the bottom margin (Chrome margin boxes; Safari and Firefox
+   print no footer — not faked). A named page, so printing the calculator BEFORE a chart exists is untouched.
+   @page cannot read custom properties: these literals mirror the tokens above. */
+@page amata-tn {
+  size: A4 portrait;
+  margin: 14mm 15mm 18mm;
+  @bottom-center {
+    content: "amatagioviale.it";
+    font-family: 'Poppins', sans-serif;
+    font-weight: 500;
+    font-size: 6.5pt;
+    letter-spacing: 0.1em;
+    color: #1B1A77;
+    vertical-align: top;
+    padding-top: 6mm;
+  }
+  @bottom-right {
+    content: counter(page);
+    font-family: 'Poppins', sans-serif;
+    font-weight: 500;
+    font-size: 7pt;
+    color: #1B1A77;
+    vertical-align: top;
+    padding-top: 6mm;
+  }
+}
+/* the cover and the back page: edge to edge, no footer */
+@page amata-tn-bleed {
+  size: A4 portrait;
+  margin: 0;
+  @bottom-center { content: none; }
+  @bottom-right { content: none; }
+}
+
+@media print {
+  /* --- the site disappears: everything in <body> except the print copy --- */
+  html.amata-tn-has-print,
+  html.amata-tn-has-print body {
+    background: #fff !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    width: auto !important;
+    height: auto !important;
+    min-height: 0 !important;
+    overflow: visible !important;
+    transform: none !important;
+    font-size: 10pt !important;
+  }
+  html.amata-tn-has-print body > :not(.amata-tn-print) { display: none !important; }
+  html.amata-tn-has-print body::before,
+  html.amata-tn-has-print body::after { display: none !important; content: none !important; }
+
+  html.amata-tn-has-print .amata-tn-print {
+    display: block !important;
+    page: amata-tn;
+    position: static !important;
+    width: auto !important;
+    max-width: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: #fff !important;
+    color: var(--tnp-ink) !important;
+    font-family: var(--tnp-font-body);
+    font-size: var(--tnp-body-size);
+    font-weight: 400;
+    line-height: var(--tnp-body-leading);
+    font-synthesis: none;               /* her passages contain <em>; no italic file is shipped */
+    font-variant-numeric: tabular-nums;
+    text-align: left;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  .amata-tn-print *,
+  .amata-tn-print *::before,
+  .amata-tn-print *::after { box-sizing: border-box; box-shadow: none !important; text-shadow: none !important; }
+  .amata-tn-print a::after { content: none !important; }
+  /* A theme print reset (Hello: *{color:#000!important}) paints every element without its own !important colour
+     black: everything outside the wheel inherits the ink instead; the specific colours below still win. */
+  .amata-tn-print :where(:not(svg, svg *)) { color: inherit !important; }
+  .amata-tn-print p,
+  .amata-tn-print h1,
+  .amata-tn-print h2,
+  .amata-tn-print h3,
+  .amata-tn-print figure { margin: 0; padding: 0; }
+  .amata-tn-print em,
+  .amata-tn-print i { font-style: normal; font-weight: 500; }   /* never a slanted fake */
+  .amata-tn-print strong,
+  .amata-tn-print b { font-weight: 600; }
+  .amata-tn-print img.tnp-fig { display: block; max-width: none !important; }
+  .amata-tn-print img.tnp-fig:not([src]) { visibility: hidden; }   /* not loaded yet: an empty place, never a broken-image icon */
+
+  /* --- shared atoms (from the share card) --- */
+  .amata-tn-print .tnp-glyph {
+    display: inline-block;
+    min-width: 1.25em;
+    margin-right: 0.3em;
+    font-family: var(--tnp-font-symbols);
+    font-weight: 500;
+    font-size: 1.2em;
+    line-height: 1;
+    text-align: center;
+    vertical-align: -0.08em;
+  }
+  .amata-tn-print .tnp-kicker { font-weight: 500; font-size: var(--tnp-kicker-size); line-height: 1; letter-spacing: 0.2em; text-transform: uppercase; }
+  .amata-tn-print .tnp-rule {
+    display: block;
+    width: var(--tnp-accent-width);
+    height: 0;
+    margin: 0;
+    border: 0;
+    border-top: var(--tnp-accent-weight) solid var(--tnp-accent);
+  }
+  .amata-tn-print .tnp-brand { font-weight: 500; letter-spacing: 0.1em; line-height: 1; }
+  .amata-tn-print .tnp-ground { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+  .amata-tn-print .tnp-ground rect { fill: var(--tnp-ink) !important; }
+
+  /* --- 1. cover: the share card at A4 --- */
+  .amata-tn-print .tnp-cover {
+    page: amata-tn-bleed;
+    position: relative;
+    width: 210mm;
+    height: 297mm;
+    overflow: hidden;
+    break-after: page;
+    text-align: center;
+    color: #fff !important;
+  }
+  .amata-tn-print .tnp-cover > :not(.tnp-ground) { position: absolute; left: 20mm; right: 20mm; margin: 0; color: #fff !important; }
+  .amata-tn-print .tnp-cover__kicker { top: 37mm; font-size: 11pt; text-indent: 0.2em; }
+  .amata-tn-print .tnp-cover__name {
+    top: 44.5mm;
+    font-family: var(--tnp-font-display);
+    font-weight: 400;
+    font-size: var(--tnp-cover-name-size);
+    line-height: 1.1;
+    letter-spacing: -0.005em;
+    text-wrap: balance;
+    text-transform: none;
+  }
+  .amata-tn-print .tnp-cover__name[data-fit="m"] { font-size: 44pt; top: 47mm; }
+  .amata-tn-print .tnp-cover__name[data-fit="s"] { font-size: 33pt; top: 45mm; line-height: 1.14; }
+  .amata-tn-print .tnp-cover__figure { top: 76mm; height: 124mm; display: flex; align-items: center; justify-content: center; }
+  .amata-tn-print .tnp-cover__sun { top: 205mm; font-size: 8.5pt; text-indent: 0.2em; }
+  .amata-tn-print .tnp-cover__data { top: 218mm; font-size: 12pt; line-height: 1.5; }
+  .amata-tn-print .tnp-cover__data small { display: block; font-size: 9.5pt; margin-top: 1.4mm; color: #fff !important; }
+  .amata-tn-print .tnp-cover .tnp-cover__rule { top: 247mm; left: 50%; right: auto; margin-left: calc(var(--tnp-accent-width) / -2); }
+  .amata-tn-print .tnp-cover__brand { top: 255.5mm; font-size: 9pt; text-indent: 0.1em; }
+
+  /* --- 2. the wheel page (opener, wheel, distribution) --- */
+  .amata-tn-print .tnp-head { text-align: center; margin: 0 0 var(--tnp-gap-m); break-inside: avoid; break-after: avoid; }
+  .amata-tn-print .tnp-head__kicker { display: block; margin-bottom: 3.2mm; text-indent: 0.2em; color: var(--tnp-ink) !important; }
+  .amata-tn-print .tnp-head__name {
+    font-family: var(--tnp-font-display);
+    font-weight: 400;
+    font-size: var(--tnp-name-size);
+    line-height: 1.12;
+    text-wrap: balance;
+    text-transform: none;
+    color: var(--tnp-ink) !important;
+  }
+  .amata-tn-print .tnp-head__birth { font-size: 9.5pt; margin-top: 2.6mm; color: var(--tnp-ink) !important; }
+  .amata-tn-print .tnp-head__meta,
+  .amata-tn-print .tnp-head__notice { font-size: var(--tnp-small-size); margin-top: var(--tnp-gap-1); color: var(--tnp-muted) !important; }
+  .amata-tn-print .tnp-head__notice { max-width: 140mm; margin-left: auto; margin-right: auto; }
+  .amata-tn-print .tnp-head .tnp-rule { margin: 4.4mm auto 0; }
+
+  .amata-tn-print .tnp-wheel { width: var(--tnp-wheel-width); margin: 0 auto; break-inside: avoid; }
+  .amata-tn-print .tnp-wheel__svg { display: block; width: 100% !important; max-width: none !important; height: auto !important; }
+  .amata-tn-print .tnp-wheel__caption { margin-top: 1.5mm; text-align: center; font-size: var(--tnp-small-size); color: var(--tnp-muted) !important; }
+  .amata-tn-print .tnp-wheel__caption b { font-weight: 600; color: var(--tnp-violet) !important; }
+  /* the wheel's print palette: the plugin's own custom properties, re-pointed (spec §5); the drawing code is untouched */
+  .amata-tn-print .tnp-wheel {
+    --amata-tn-font-display: var(--tnp-font-display);
+    --amata-tn-font-body: var(--tnp-font-body);
+    --amata-tn-surface: #fff;
+    --amata-tn-ink: var(--tnp-ink);
+    --amata-tn-ink-strong: var(--tnp-ink);
+    --amata-tn-ink-muted: var(--tnp-muted);
+    --amata-tn-accent: var(--tnp-accent-ink);
+    --amata-tn-line: var(--tnp-rule-soft);
+    --amata-tn-line-strong: var(--tnp-blue-50);
+    --amata-tn-element-fire: var(--tnp-ink);
+    --amata-tn-element-earth: var(--tnp-ink);
+    --amata-tn-element-air: var(--tnp-ink);
+    --amata-tn-element-water: var(--tnp-ink);
+    --amata-tn-aspect-hard: var(--tnp-accent-ink);
+    --amata-tn-aspect-soft: var(--tnp-violet);
+    --amata-tn-aspect-minor: var(--tnp-blue-50);
+    --amata-tn-conjunction: var(--tnp-accent);
+    --amata-tn-axis: #000;
+    --amata-tn-violet: var(--tnp-violet);
+    --amata-tn-star: #8A6500;
+    --amata-tn-star-name: #8A6500;
+    --amata-tn-transit-band: #fff;
+    --amata-tn-transit-ink: var(--tnp-violet);
+  }
+  .amata-tn-print .tnp-wheel .amata-tn-wheel { max-width: none; }
+  /* soft = dashed, minor = dotted: hard and soft aspects tell apart on a black-and-white printer */
+  .amata-tn-print .tnp-wheel .amata-tn-wheel__aspect--trine,
+  .amata-tn-print .tnp-wheel .amata-tn-wheel__aspect--sextile { stroke-dasharray: 9 6; }
+  .amata-tn-print .tnp-wheel .amata-tn-wheel__aspect--quincunx,
+  .amata-tn-print .tnp-wheel .amata-tn-wheel__aspect--semisextile,
+  .amata-tn-print .tnp-wheel .amata-tn-wheel__aspect--semisquare,
+  .amata-tn-print .tnp-wheel .amata-tn-wheel__aspect--sesquiquadrate { stroke-dasharray: 2 5; }
+  .amata-tn-print .tnp-wheel .amata-tn-wheel__transit-edge { stroke: var(--tnp-violet); stroke-width: 1.2; }
+  .amata-tn-print .tnp-wheel .amata-tn-wheel__transit-sign-line { stroke: var(--tnp-violet-30); }
+
+  .amata-tn-print .tnp-dist {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--tnp-gutter);
+    margin-top: var(--tnp-gap-m);
+    break-inside: avoid;
+    break-before: avoid;
+  }
+  .amata-tn-print .tnp-dist > *,
+  .amata-tn-print .tnp-dist__row > * { min-width: 0; }
+  .amata-tn-print .tnp-dist__heading {
+    margin: 0;
+    padding-bottom: 1.6mm;
+    font-family: var(--tnp-font-body);
+    font-weight: 600;
+    font-size: var(--tnp-th-size);
+    line-height: 1.2;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--tnp-ink) !important;
+    border-bottom: var(--tnp-rule-weight-strong) solid var(--tnp-ink);
+  }
+  .amata-tn-print .tnp-dist__row {
+    display: grid;
+    grid-template-columns: 20mm 1fr 6mm 9mm;
+    align-items: center;
+    column-gap: 2mm;
+    padding: 1mm 0;
+    font-size: var(--tnp-table-size);
+    border-bottom: var(--tnp-rule-weight) solid var(--tnp-rule-soft);
+  }
+  .amata-tn-print .tnp-dist__track { position: relative; height: 2.2mm; border-bottom: var(--tnp-rule-weight) solid var(--tnp-ink); }
+  .amata-tn-print .tnp-dist__track svg { position: absolute; left: 0; top: 0; height: 100%; display: block; }
+  .amata-tn-print .tnp-dist__track rect { fill: var(--tnp-ink) !important; }
+  .amata-tn-print .tnp-dist__value { text-align: right; }
+  .amata-tn-print .tnp-dist__percent { text-align: right; font-size: var(--tnp-small-size); color: var(--tnp-muted) !important; }
+  .amata-tn-print .tnp-note { margin-top: 2.6mm; font-size: var(--tnp-small-size); color: var(--tnp-muted) !important; }
+  .amata-tn-print .tnp-dist + .tnp-note { break-before: avoid; }
+
+  /* --- 3. data pages --- */
+  .amata-tn-print .tnp-section { margin-top: var(--tnp-gap-l); }
+  .amata-tn-print .tnp-section--positions { break-before: page; }
+  .amata-tn-print .tnp-section--stars { break-inside: avoid; }
+  .amata-tn-print .tnp-h2 { margin: 0 0 var(--tnp-gap-s); break-inside: avoid; break-after: avoid; }
+  .amata-tn-print .tnp-h2 .tnp-rule { margin-bottom: 2.6mm; }
+  .amata-tn-print .tnp-h2 .tnp-section__title {
+    font-family: var(--tnp-font-display);
+    font-weight: 400;
+    font-size: var(--tnp-section-title-size);
+    line-height: 1.15;
+    text-transform: none;
+    color: var(--tnp-ink) !important;
+  }
+  .amata-tn-print .tnp-h2 .tnp-section__note { margin-top: 1.2mm; font-size: var(--tnp-small-size); color: var(--tnp-muted) !important; }
+
+  .amata-tn-print .tnp-tables { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: var(--tnp-gutter); align-items: start; }
+  .amata-tn-print .tnp-tables > * { min-width: 0; }
+  .amata-tn-print .tnp-table { width: 100%; margin: 0; border-collapse: collapse; border: 0; font-size: var(--tnp-table-size); line-height: 1.25; }
+  .amata-tn-print .tnp-tables .tnp-table { font-size: var(--tnp-rows-size); }
+  .amata-tn-print .tnp-tables .tnp-table .tnp-glyph { margin-right: 0.15em; }
+  .amata-tn-print .tnp-table caption {
+    caption-side: top;
+    padding: 0 0 1.8mm;
+    text-align: left;
+    font-weight: 600;
+    font-size: var(--tnp-th-size);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--tnp-ink) !important;
+  }
+  .amata-tn-print .tnp-table thead { display: table-header-group; }
+  .amata-tn-print .tnp-table th {
+    padding: 0 2mm 1.5mm 0;
+    line-height: inherit;   /* a page td/th line-height (1.5 on the rig) made rows 15% taller than the design 1.25 */
+    text-align: left;
+    font-weight: 600;
+    font-size: var(--tnp-th-size);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    background: none;
+    border: 0;
+    border-bottom: var(--tnp-rule-weight-strong) solid var(--tnp-ink);
+    color: var(--tnp-ink) !important;
+  }
+  .amata-tn-print .tnp-table td {
+    padding: 1.1mm 2mm 1.1mm 0;
+    line-height: inherit;
+    vertical-align: middle;
+    white-space: nowrap;
+    background: none;
+    border: 0;
+    border-bottom: var(--tnp-rule-weight) solid var(--tnp-rule-soft);
+    color: var(--tnp-ink) !important;
+  }
+  .amata-tn-print .tnp-table tr { break-inside: avoid; background: none; }
+  .amata-tn-print .tnp-table .num { text-align: right; }
+  .amata-tn-print .tnp-table .ctr { text-align: center; }
+  .amata-tn-print .tnp-table tr > :last-child { padding-right: 0; }
+  .amata-tn-print .tnp-table .tnp-na { color: var(--tnp-muted) !important; white-space: normal; }
+  .amata-tn-print .tnp-retro { font-weight: 600; color: var(--tnp-accent-ink) !important; }
+  .amata-tn-print .tnp-star-name { font-weight: 600; }
+  .amata-tn-print .tnp-star-note { display: block; margin-top: 0.4mm; font-size: 6.5pt; color: var(--tnp-muted) !important; }
+  .amata-tn-print .tnp-table--stars td { white-space: normal; }
+
+  /* row lists in two columns: transits, aspects */
+  .amata-tn-print .tnp-rows {
+    column-count: 2;
+    column-gap: var(--tnp-gutter);
+    column-rule: var(--tnp-rule-weight) solid var(--tnp-rule-soft);
+    font-size: var(--tnp-rows-size);
+    line-height: 1.2;
+  }
+  .amata-tn-print .tnp-row {
+    display: grid;
+    align-items: center;
+    column-gap: 1mm;
+    padding: 0.55mm 0;
+    white-space: nowrap;
+    break-inside: avoid;
+    border-bottom: var(--tnp-rule-weight) solid var(--tnp-rule-soft);
+  }
+  .amata-tn-print .tnp-row > * { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+  .amata-tn-print .tnp-row--aspect { grid-template-columns: 1fr 7mm 1fr 15mm; }
+  .amata-tn-print .tnp-row--transit { grid-template-columns: 1fr 1.3fr 14mm; }
+  .amata-tn-print .tnp-row--group { border-top: var(--tnp-rule-weight-strong) solid var(--tnp-ink); margin-top: -0.3pt; }
+  .amata-tn-print .tnp-row .num { text-align: right; }
+  .amata-tn-print .tnp-row .asp { font-family: var(--tnp-font-symbols); font-size: 1.25em; line-height: 1; text-align: center; color: var(--tnp-ink) !important; }
+  .amata-tn-print .tnp-row .asp--hard { color: var(--tnp-accent-ink) !important; }
+  .amata-tn-print .tnp-row .dir { display: inline-block; width: 2.6mm; text-align: right; color: var(--tnp-muted) !important; }
+  .amata-tn-print .tnp-rows__head {
+    margin: var(--tnp-gap-m) 0 1.8mm;
+    font-weight: 600;
+    font-size: var(--tnp-th-size);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    break-after: avoid;
+  }
+  .amata-tn-print .tnp-legend { margin-top: 3.6mm; font-size: var(--tnp-small-size); line-height: 1.6; break-inside: avoid; color: var(--tnp-muted) !important; }
+  .amata-tn-print .tnp-legend > span { white-space: nowrap; margin-right: 0.9em; }
+  .amata-tn-print .tnp-legend .asp { margin-right: 0.2em; font-family: var(--tnp-font-symbols); font-size: 1.15em; color: var(--tnp-ink) !important; }
+
+  /* --- 4. "Le spiegazioni di Amata" --- */
+  .amata-tn-print .tnp-section--readings { break-before: page; margin-top: 0; }
+  .amata-tn-print .tnp-opener { text-align: center; margin: 0 0 var(--tnp-gap-xl); break-inside: avoid; break-after: avoid; }
+  .amata-tn-print .tnp-opener .tnp-kicker { display: block; margin-bottom: 3.2mm; text-indent: 0.2em; color: var(--tnp-ink) !important; }
+  .amata-tn-print .tnp-opener .tnp-section__title {
+    font-family: var(--tnp-font-display);
+    font-weight: 400;
+    font-size: var(--tnp-name-size);
+    line-height: 1.12;
+    text-wrap: balance;
+    text-transform: none;
+    color: var(--tnp-ink) !important;
+  }
+  .amata-tn-print .tnp-opener .tnp-rule { margin: 4.4mm auto 0; }
+  .amata-tn-print .tnp-opener .tnp-section__intro {
+    max-width: 128mm;
+    margin: 4.4mm auto 0;
+    font-size: var(--tnp-lede-size);
+    line-height: 1.55;
+    text-wrap: balance;
+    color: var(--tnp-ink) !important;
+  }
+  .amata-tn-print .tnp-opener .tnp-section__note { max-width: 128mm; margin: 2mm auto 0; font-size: var(--tnp-small-size); color: var(--tnp-muted) !important; }
+
+  /* a placement: plain block flow (a grid here left half-empty pages); the engraving hangs in the margin column */
+  .amata-tn-print .tnp-placement {
+    position: relative;
+    padding-left: var(--tnp-margin-col);
+    margin-top: var(--tnp-gap-l);
+    padding-top: var(--tnp-gap-l);
+    border-top: var(--tnp-rule-weight) solid var(--tnp-rule-soft);
+  }
+  .amata-tn-print .tnp-placement--first { border-top: 0; padding-top: 0; margin-top: 0; }
+  .amata-tn-print .tnp-placement__fig { position: absolute; left: 0; top: calc(var(--tnp-gap-l) + 1mm); width: calc(var(--tnp-margin-col) - 8mm); }
+  .amata-tn-print .tnp-placement--first .tnp-placement__fig { top: 1mm; }
+  .amata-tn-print .tnp-placement__fig img { height: auto; }
+  /* a run of planets in the same sign shares one engraving: the next ones keep the margin empty and a shorter rule */
+  .amata-tn-print .tnp-placement--same { border-top: 0; padding-top: 0; }
+  .amata-tn-print .tnp-placement--same::before { content: ""; display: block; margin-bottom: var(--tnp-gap-l); border-top: var(--tnp-rule-weight) solid var(--tnp-rule-soft); }
+  .amata-tn-print .tnp-placement__title {
+    margin: 0 0 3.2mm;
+    font-family: var(--tnp-font-display);
+    font-weight: 400;
+    font-size: var(--tnp-placement-title-size);
+    line-height: 1.2;
+    text-transform: none;
+    break-after: avoid;
+    color: var(--tnp-ink) !important;
+  }
+  .amata-tn-print .tnp-placement__title .tnp-glyph { font-size: 0.95em; min-width: 1.1em; margin-right: 0.35em; vertical-align: -0.04em; color: var(--tnp-accent-ink) !important; }
+  .amata-tn-print .tnp-placement__sep { margin: 0 0.32em; color: var(--tnp-accent-ink) !important; }
+  .amata-tn-print .tnp-placement__note { margin: -1.2mm 0 3.2mm; font-size: var(--tnp-small-size); color: var(--tnp-muted) !important; break-after: avoid; }
+  .amata-tn-print .tnp-passage { position: relative; }
+  .amata-tn-print .tnp-passage + .tnp-passage { margin-top: var(--tnp-gap-m); }
+  /* unknown time, the Moon changes sign that day: each passage carries its own sign's engraving */
+  .amata-tn-print .tnp-passage__fig { position: absolute; left: calc(-1 * var(--tnp-margin-col)); top: 1mm; width: calc(var(--tnp-margin-col) - 8mm); }
+  .amata-tn-print .tnp-passage__label {
+    display: block;
+    margin-bottom: 1.5mm;
+    font-weight: 600;
+    font-size: var(--tnp-passage-label-size);
+    line-height: 1.2;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    break-after: avoid;
+    color: var(--tnp-accent-ink) !important;
+  }
+  .amata-tn-print .tnp-passage__body p { margin: 0 0 1.5mm; orphans: 2; widows: 2; }
+  .amata-tn-print .tnp-passage__body > :first-child { break-before: avoid; }
+  .amata-tn-print .tnp-passage__body ul,
+  .amata-tn-print .tnp-passage__body ol {
+    margin: 0.6mm 0 2.2mm;
+    padding: 0;
+    list-style: none;
+    columns: 2;
+    column-gap: 8mm;
+    break-inside: avoid;
+    break-before: avoid;
+  }
+  .amata-tn-print .tnp-passage__body li { position: relative; margin: 0 0 0.7mm; padding-left: 3.6mm; break-inside: avoid; }
+  .amata-tn-print .tnp-passage__body li::before {
+    content: "";
+    position: absolute;
+    left: 0.4mm;
+    top: 0.6em;
+    width: 0;
+    height: 0;
+    border: 0.65mm solid var(--tnp-accent);
+    border-radius: 50%;
+  }
+  .amata-tn-print .tnp-passage__source { margin-top: 1.6mm; font-size: var(--tnp-small-size); break-before: avoid; color: var(--tnp-muted) !important; }
+
+  /* --- 5. back page: white above, the cover's blue on the lower 116 mm --- */
+  .amata-tn-print .tnp-back {
+    page: amata-tn-bleed;
+    position: relative;
+    width: 210mm;
+    height: 297mm;
+    overflow: hidden;
+    break-before: page;
+    text-align: center;
+  }
+  .amata-tn-print .tnp-back__top { position: absolute; left: 28mm; right: 28mm; top: 34mm; }
+  .amata-tn-print .tnp-back__kicker { display: block; margin-bottom: 5mm; text-indent: 0.2em; color: var(--tnp-ink) !important; }
+  .amata-tn-print .tnp-back__title {
+    max-width: 128mm;
+    margin: 0 auto;
+    font-family: var(--tnp-font-display);
+    font-weight: 400;
+    font-size: var(--tnp-back-title-size);
+    line-height: 1.12;
+    text-wrap: balance;
+    text-transform: none;
+    color: var(--tnp-ink) !important;
+  }
+  .amata-tn-print .tnp-back__top .tnp-rule { margin: 6.5mm auto; }
+  .amata-tn-print .tnp-back__intro { max-width: 132mm; margin: 0 auto; font-size: var(--tnp-lede-size); line-height: 1.6; text-wrap: pretty; color: var(--tnp-ink) !important; }
+  .amata-tn-print .tnp-back__fig { position: absolute; left: 0; right: 0; top: 137mm; height: 36mm; display: flex; align-items: center; justify-content: center; }
+  /* The engravings' stand-in (Ctrl+P before they have arrived): the Sun sign's glyph, large, in the accent,
+     where the engraving would be. Margin engravings are simply left out (Print.ts). */
+  .amata-tn-print .tnp-fallback-glyph {
+    display: block;
+    font-family: var(--tnp-font-symbols);
+    font-weight: 400;
+    font-style: normal;
+    line-height: 1;
+    text-align: center;
+    color: var(--tnp-accent) !important;
+    /* the glyph's ink sits high in its line box: this centres the ink, not the box, in the engraving's place */
+    transform: translateY(0.15em);
+  }
+  .amata-tn-print .tnp-cover__glyph { font-size: 92mm; }
+  .amata-tn-print .tnp-back__glyph { font-size: 32mm; }
+  .amata-tn-print .tnp-back__band { position: absolute; left: 0; right: 0; bottom: 0; height: 116mm; color: #fff !important; }
+  .amata-tn-print .tnp-back__grid {
+    position: absolute;
+    left: 24mm;
+    right: 24mm;
+    top: 17mm;
+    display: grid;
+    grid-template-columns: 1fr var(--tnp-qr-size);
+    column-gap: 14mm;
+    align-items: start;
+    text-align: left;
+  }
+  .amata-tn-print .tnp-back__grid > * { min-width: 0; }
+  .amata-tn-print .tnp-back__offer + .tnp-back__offer { margin-top: 7mm; }
+  .amata-tn-print .tnp-back__offer-title { display: block; margin-bottom: 2.6mm; font-size: 7pt; color: #fff !important; }
+  .amata-tn-print .tnp-back__offer-text { font-size: 10.5pt; line-height: 1.5; color: #fff !important; }
+  .amata-tn-print .tnp-back__offer--consult .tnp-back__offer-action {
+    display: block;
+    margin-top: 1.6mm;
+    font-family: var(--tnp-font-display);
+    font-size: 23pt;
+    line-height: 1.15;
+    letter-spacing: 0.01em;
+    white-space: nowrap;
+    color: #fff !important;
+  }
+  .amata-tn-print .tnp-back__offer--courses .tnp-back__offer-action { display: block; margin-top: 0.8mm; font-weight: 600; color: #fff !important; }
+  .amata-tn-print .tnp-back__qr { margin: 0; text-align: center; }
+  .amata-tn-print .tnp-back__qr-tile { position: relative; width: var(--tnp-qr-size); height: var(--tnp-qr-size); }
+  .amata-tn-print .tnp-back__qr-code { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+  .amata-tn-print .tnp-back__qr-code rect { fill: #fff !important; }
+  .amata-tn-print .tnp-back__qr-code path { fill: #1B1A77 !important; }
+  .amata-tn-print .tnp-back__qr-caption { margin-top: 2.6mm; font-size: var(--tnp-small-size); line-height: 1.45; text-wrap: balance; color: #fff !important; }
+  .amata-tn-print .tnp-back__close { position: absolute; left: 0; right: 0; bottom: 17mm; }
+  .amata-tn-print .tnp-back__close .tnp-rule { margin: 0 auto 6mm; }
+  .amata-tn-print .tnp-back__close .tnp-brand { font-size: 9pt; text-indent: 0.1em; color: #fff !important; }
+}

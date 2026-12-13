@@ -1,0 +1,1737 @@
+/* Amata Tema Natale — base styles
+   Variables map onto Amata Gioviale's Elementor kit (--e-global-color-* /
+   --e-global-typography-*) so the widget inherits her brand automatically.
+   Defaults below mirror her actual tokens for use outside WordPress. */
+
+/* Fonts are BUNDLED with the plugin (0.5.1, security review #2082 / QA F12): 0.4–0.5.0
+   @import-ed them from fonts.googleapis.com, which sent every visitor's IP to Google
+   and contradicted the plugin's own "nothing leaves the browser" promise. Same files
+   the redesign self-hosts (Poppins 4.004, DM Serif Display 5.200, latin + latin-ext);
+   licences in assets/dist/licenses/ (SIL OFL 1.1). Family names match the Elementor
+   kit, so the kit's own fonts and these are interchangeable. */
+@font-face { font-family: 'DM Serif Display'; font-style: normal; font-weight: 400; font-display: swap;
+  src: url('./fonts/dmserifdisplay-400-normal-latin-ext.woff2') format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: 'DM Serif Display'; font-style: normal; font-weight: 400; font-display: swap;
+  src: url('./fonts/dmserifdisplay-400-normal-latin.woff2') format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'Poppins'; font-style: normal; font-weight: 300; font-display: swap;
+  src: url('./fonts/poppins-300-normal-latin-ext.woff2') format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: 'Poppins'; font-style: normal; font-weight: 300; font-display: swap;
+  src: url('./fonts/poppins-300-normal-latin.woff2') format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'Poppins'; font-style: normal; font-weight: 400; font-display: swap;
+  src: url('./fonts/poppins-400-normal-latin-ext.woff2') format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: 'Poppins'; font-style: normal; font-weight: 400; font-display: swap;
+  src: url('./fonts/poppins-400-normal-latin.woff2') format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'Poppins'; font-style: normal; font-weight: 500; font-display: swap;
+  src: url('./fonts/poppins-500-normal-latin-ext.woff2') format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: 'Poppins'; font-style: normal; font-weight: 500; font-display: swap;
+  src: url('./fonts/poppins-500-normal-latin.woff2') format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'Poppins'; font-style: normal; font-weight: 600; font-display: swap;
+  src: url('./fonts/poppins-600-normal-latin-ext.woff2') format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: 'Poppins'; font-style: normal; font-weight: 600; font-display: swap;
+  src: url('./fonts/poppins-600-normal-latin.woff2') format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+
+/* 0.7.0 (owner, round 2): the chart's symbols come from the plugin itself on every device — a
+   subset of Noto Sans Symbols (planets, signs, nodes, Chiron, Lilith, Ceres-Vesta, conjunction and
+   opposition; variable weight, so the bold luminaries are real bold) and of Noto Sans Math (Part of
+   Fortune, the minor aspects). Before 0.7.0 only the Sun was bundled; every other glyph came from the
+   visitor's system font, so its size depended on the device. swap: the wheel is never blank — the
+   chart also waits (briefly) for this font before it draws. Licence: assets/dist/licenses/. */
+@font-face { font-family: 'Amata TN Symbols'; font-style: normal; font-weight: 100 900; font-display: swap;
+  src: url('./fonts/amata-tn-symbols.woff2') format('woff2'); unicode-range: U+260A-260D, U+263D-2653, U+26B3-26B8; }
+/* the same weight range on both faces: a face declared at exactly 400 would win the weight match
+   for normal text and hide the symbols face from it (measured: Chrome then fell back to Segoe) */
+@font-face { font-family: 'Amata TN Symbols'; font-style: normal; font-weight: 100 900; font-display: swap;
+  src: url('./fonts/amata-tn-symbols-math.woff2') format('woff2'); unicode-range: U+2220, U+2297, U+22BB-22BC, U+29A8; }
+
+.amata-tn {
+  /* 0.7.0: the symbol stack of the full chart (the ascendant widget keeps its own) */
+  --amata-tn-font-symbols: 'Amata TN Symbols', 'Noto Sans Symbols 2', 'Segoe UI Symbol', 'Apple Symbols', serif;
+  /* Palette — defaults match amatagioviale.it kit */
+  --amata-tn-surface:        var(--e-global-color-64f2556, #ffffff);
+  --amata-tn-surface-soft:   #faf8f3;
+  --amata-tn-ink:            var(--e-global-color-text, #1f1a30);
+  --amata-tn-ink-strong:     var(--e-global-color-primary, #1B1A77);
+  --amata-tn-ink-muted:      color-mix(in oklab, var(--amata-tn-ink) 60%, transparent);
+  --amata-tn-violet:         var(--e-global-color-secondary, #6F53B1);
+  --amata-tn-violet-soft:    var(--e-global-color-61308b2, #A394B2);
+  --amata-tn-champagne:      var(--e-global-color-0084b62, #BDAE87);
+  --amata-tn-accent:         var(--e-global-color-accent, #E8532E);
+  --amata-tn-accent-soft:    color-mix(in oklab, var(--amata-tn-accent) 22%, transparent);
+  --amata-tn-line:           color-mix(in oklab, var(--amata-tn-ink-strong) 14%, transparent);
+  --amata-tn-line-strong:    color-mix(in oklab, var(--amata-tn-ink-strong) 32%, transparent);
+
+  /* Wheel aspect colours — pull from the brand palette */
+  --amata-tn-aspect-soft:    var(--amata-tn-violet);
+  --amata-tn-aspect-hard:    var(--amata-tn-accent);
+  --amata-tn-aspect-neutral: var(--amata-tn-ink-strong);
+  --amata-tn-aspect-minor:   color-mix(in oklab, var(--amata-tn-violet-soft) 70%, transparent);
+
+  /* 0.5.0 — wheel tokens from Amata's revision round */
+  --amata-tn-axis:           #000000;  /* AC–DC / MC–IC axes (point 1) */
+  --amata-tn-conjunction:    #ff0000;  /* conjunction bracket — astro-seek's own red, sampled from the reference crop (point 2) */
+  /* 0.5.4 (Round 4): fixed stars in gold — a bright gold for the ★ and the degree
+     tick, a deeper gold for the names that reads on white (5.33 : 1 on #ffffff).
+     Both are far from the champagne earth glyphs (ΔE 56 / 41) and from the orange
+     planet marks (ΔE 54 / 50). */
+  --amata-tn-star:           #E6A800;
+  --amata-tn-star-name:      #8A6500;
+
+  /* Element colours — derived from brand neighbours */
+  --amata-tn-element-fire:   var(--amata-tn-accent);
+  --amata-tn-element-earth:  var(--amata-tn-champagne);
+  --amata-tn-element-air:    var(--amata-tn-violet-soft);
+  --amata-tn-element-water:  var(--amata-tn-violet);
+
+  --amata-tn-font-display: var(--e-global-typography-primary-font-family, 'DM Serif Display', Georgia, serif);
+  --amata-tn-font-body:    var(--e-global-typography-text-font-family, 'Poppins', system-ui, -apple-system, sans-serif);
+
+  color: var(--amata-tn-ink);
+  font-family: var(--amata-tn-font-body);
+  font-weight: 300;
+  line-height: 1.7;
+  background: transparent;
+  box-sizing: border-box;
+}
+
+.amata-tn *,
+.amata-tn *::before,
+.amata-tn *::after {
+  box-sizing: inherit;
+}
+
+/* ---------------- Shell ---------------- */
+
+.amata-tn__shell {
+  display: flex;
+  flex-direction: column;
+  gap: 2.5rem;
+  max-width: 1140px;
+  margin: 0 auto;
+  padding: clamp(1rem, 3vw, 3rem);
+  background: var(--amata-tn-surface);
+  border-radius: 3px;
+  border: 1px solid color-mix(in oklab, var(--amata-tn-champagne) 35%, transparent);
+  overflow: hidden;
+}
+
+@media (max-width: 640px) {
+  .amata-tn__shell {
+    gap: 1.5rem;
+    border-radius: 0;
+    border-left: none;
+    border-right: none;
+  }
+}
+
+.amata-tn__status,
+.amata-tn__error {
+  text-align: center;
+  padding: 3rem 1rem;
+  color: var(--amata-tn-ink-muted);
+  font-style: italic;
+}
+
+.amata-tn__error {
+  color: var(--amata-tn-accent);
+  font-style: normal;
+}
+
+.amata-tn__header {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--amata-tn-line);
+}
+.amata-tn__header-inner {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+@media (max-width: 640px) {
+  .amata-tn__header-inner { flex-direction: column; gap: 0.5rem; }
+  .amata-tn__modify-link { margin-top: 0; align-self: flex-start; }
+  .amata-tn__title { font-size: 1.6rem !important; }
+}
+.amata-tn__title-wrap { flex: 1; }
+.amata-tn__title {
+  font-family: var(--amata-tn-font-display);
+  font-weight: 400;
+  font-size: clamp(2rem, 3.5vw, 2.6rem);
+  line-height: 1.1;
+  color: var(--amata-tn-ink-strong);
+  margin: 0 0 0.5rem;
+  letter-spacing: 0.005em;
+}
+.amata-tn__subtitle {
+  margin: 0;
+  font-family: var(--amata-tn-font-body);
+  color: var(--amata-tn-ink-muted);
+  font-size: 0.95rem;
+  font-weight: 400;
+  letter-spacing: 0.02em;
+}
+.amata-tn__modify-link {
+  flex-shrink: 0;
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--amata-tn-ink-strong);
+  text-decoration: none;
+  border-bottom: 1px solid color-mix(in oklab, var(--amata-tn-ink-strong) 30%, transparent);
+  padding-bottom: 1px;
+  margin-top: 0.6rem;
+  transition: border-color 0.15s ease, color 0.15s ease;
+}
+.amata-tn__modify-link:hover {
+  color: var(--amata-tn-accent);
+  border-bottom-color: var(--amata-tn-accent);
+}
+.amata-tn__badge {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  padding: 0.3rem 0.7rem;
+  border-radius: 999px;
+  font-family: var(--amata-tn-font-body);
+}
+.amata-tn__badge--day {
+  background: color-mix(in oklab, var(--amata-tn-champagne) 28%, transparent);
+  color: color-mix(in oklab, var(--amata-tn-ink-strong) 90%, var(--amata-tn-accent));
+}
+/* A choice the visitor did not make — an hour that happened twice, a house system
+   that cannot be computed near the pole (0.5.1, QA F6/F10) */
+.amata-tn__notice {
+  margin: 0;
+  padding: 0.65rem 0.9rem;
+  font-size: 0.88rem;
+  line-height: 1.5;
+  color: var(--amata-tn-ink);
+  background: color-mix(in oklab, var(--amata-tn-champagne) 18%, transparent);
+  border-left: 3px solid var(--amata-tn-champagne);
+  border-radius: 3px;
+}
+.amata-tn__badge--night {
+  background: color-mix(in oklab, var(--amata-tn-violet) 18%, transparent);
+  color: var(--amata-tn-ink-strong);
+}
+
+/* ---------------- Layout ---------------- */
+
+.amata-tn__wheel-wrap {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  margin: 0 auto;
+}
+.amata-tn-wheel {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-width: 1040px;
+  margin: 0 auto;
+}
+
+/* ---------------- Wheel ---------------- */
+
+.amata-tn-wheel__circle-outer,
+.amata-tn-wheel__circle-sign-inner,
+.amata-tn-wheel__circle-house-outer,
+.amata-tn-wheel__circle-aspect {
+  stroke: var(--amata-tn-line-strong);
+  stroke-width: 1.4;
+}
+.amata-tn-wheel__circle-outer { stroke: var(--amata-tn-ink-strong); stroke-width: 2; }
+.amata-tn-wheel__circle-aspect { stroke: var(--amata-tn-line-strong); stroke-width: 1.2; }
+
+.amata-tn-wheel__sign-boundary { stroke: var(--amata-tn-line-strong); stroke-width: 1; }
+
+.amata-tn-wheel__sign-glyph {
+  font-size: 36px;
+  font-family: var(--amata-tn-font-symbols);
+  font-weight: 500; /* 0.7.0: Noto Sans Symbols at 500 has the stroke of the glyphs Amata knew (Segoe) */
+  fill: var(--amata-tn-ink);
+}
+.amata-tn-wheel__sign-glyph--fire  { fill: var(--amata-tn-element-fire); }
+.amata-tn-wheel__sign-glyph--earth { fill: var(--amata-tn-element-earth); }
+.amata-tn-wheel__sign-glyph--air   { fill: var(--amata-tn-element-air); }
+.amata-tn-wheel__sign-glyph--water { fill: var(--amata-tn-element-water); }
+/* Paper disc under each sign glyph, drawn over the axes: an axis near 15° of a sign
+   stops at the glyph instead of cutting through it (0.5.1, QA F2). */
+.amata-tn-wheel__sign-mask { fill: var(--amata-tn-surface); stroke: none; }
+
+/* 1° scale on the inner edge of the zodiac band (0.5.0) */
+.amata-tn-wheel__tick        { stroke: color-mix(in oklab, var(--amata-tn-ink-strong) 55%, transparent); stroke-width: 1.2; }
+.amata-tn-wheel__tick--medium { stroke: color-mix(in oklab, var(--amata-tn-ink-strong) 75%, transparent); stroke-width: 1.6; }
+.amata-tn-wheel__tick--major { stroke: var(--amata-tn-ink-strong); stroke-width: 2.4; }
+
+.amata-tn-wheel__house-cusp { stroke: var(--amata-tn-line-strong); stroke-width: 1.2; }
+/* The four axes (AC–DC, MC–IC): black since 0.5.0 (Amata, point 1), and still
+   drawn heavier than the intermediate cusps. */
+.amata-tn-wheel__house-cusp--angular { stroke: var(--amata-tn-axis); stroke-width: 2.6; }
+/* Sized texts (house numbers, R, angle codes, star names, ★): ChartWheel sets the
+   size for the width the wheel is really drawn at (0.5.3) — desktop keeps Amata's
+   sizes, a phone or a narrow tablet gets them bigger; the values here are only the
+   desktop fallback. */
+.amata-tn-wheel__house-number {
+  font-size: var(--amata-tn-house-size, 17px);
+  font-family: var(--amata-tn-font-body);
+  fill: var(--amata-tn-ink-muted);
+  font-weight: 500;
+}
+
+/* Every glyph in the planet band carries a halo in the surface colour, so a house
+   cusp or an axis running underneath never cuts through it. */
+.amata-tn-wheel__planet-glyph,
+.amata-tn-wheel__planet-retro,
+.amata-tn-wheel__star-label,
+.amata-tn-wheel__cusp-code {
+  paint-order: stroke;
+  stroke: var(--amata-tn-surface);
+  stroke-width: 6px;
+  stroke-linejoin: round;
+}
+.amata-tn-wheel__planet-glyph {
+  font-size: 34px;
+  font-family: var(--amata-tn-font-symbols);
+  font-weight: 500;
+  fill: var(--amata-tn-ink-strong);
+}
+.amata-tn-wheel__planet-glyph--luminary      { fill: var(--amata-tn-accent); font-weight: 600; }
+.amata-tn-wheel__planet-glyph--point         { font-size: 28px; }
+/* Vertex is written "Vx" (Amata, point 4) */
+.amata-tn-wheel__planet-glyph--vertex {
+  font-size: 24px;
+  font-family: var(--amata-tn-font-body);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.amata-tn-wheel__planet-mask { fill: var(--amata-tn-surface); stroke: none; }
+
+/* Plain "R" beside a retrograde glyph (Amata, point 5) */
+.amata-tn-wheel__planet-retro {
+  /* 0.5.2: smaller, at the glyph's bottom right (Amata: "più piccola ed in basso a destra") */
+  font-size: var(--amata-tn-retro-size, 14px);
+  font-family: var(--amata-tn-font-body);
+  font-weight: 600;
+  fill: var(--amata-tn-ink-strong);
+  stroke-width: 4px;
+}
+
+/* 0.5.4 (Round 4): each planet's true degree is marked on the 1° scale, in Amata's
+   orange, pointing in toward the planet (the inner-circle ticks are gone). Width and
+   length follow the drawn size (ChartWheel). */
+.amata-tn-wheel__planet-marker {
+  stroke: var(--amata-tn-accent);
+  stroke-width: var(--amata-tn-marker-w, 2.4px);
+  stroke-linecap: butt;
+}
+/* From the orange mark to the glyph, when the glyph is not right under it (stacked
+   inward, or moved along the ring to stay inside its sign): thin, solid, light. */
+.amata-tn-wheel__planet-connector {
+  stroke: color-mix(in oklab, var(--amata-tn-accent) 55%, transparent);
+  stroke-width: var(--amata-tn-connector-w, 1px);
+}
+/* 0.6.0 (#2560): the short line to a glyph nudged sideways beside its tick */
+.amata-tn-wheel__planet-link {
+  stroke: color-mix(in oklab, var(--amata-tn-accent) 55%, transparent);
+  stroke-width: var(--amata-tn-connector-w, 1px);
+}
+
+/* Angle codes outside the wheel — the only text left out there besides the
+   fixed stars; the degree readouts are gone (0.5.0, "togliamo i gradi").
+   Black like the axes they name (owner, 2026-10-01 follow-up). */
+.amata-tn-wheel__cusp-code {
+  font-size: var(--amata-tn-code-size, 21px);
+  font-family: var(--amata-tn-font-display);
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  fill: var(--amata-tn-axis);
+}
+
+/* Fixed stars conjunct a planet or an angle (Amata, point 10b) */
+.amata-tn-wheel__star-tick { stroke: var(--amata-tn-star); stroke-width: var(--amata-tn-star-tick-w, 2.4px); stroke-linecap: butt; }
+.amata-tn-wheel__star-label {
+  /* 0.5.2: smaller, one ring per star inside its own sign (Round 3 point 2) */
+  font-size: var(--amata-tn-name-size, 15px);
+  font-family: var(--amata-tn-font-body);
+  font-weight: 500;
+  fill: var(--amata-tn-star-name);
+  stroke-width: 5px;
+}
+.amata-tn-wheel__star-mark {
+  font-family: var(--amata-tn-font-symbols);
+  font-size: var(--amata-tn-mark-size, 12.75px);
+  fill: var(--amata-tn-star);
+}
+
+/* Phones: the bigger texts get a slightly wider halo. The sizes themselves come
+   from ChartWheel (see the note at the house numbers). */
+@media (max-width: 640px) {
+  .amata-tn-wheel__cusp-code    { stroke-width: 7px; }
+}
+
+.amata-tn-wheel__aspect { stroke-width: var(--amata-tn-line-thin, 1.05px); opacity: 0.9; stroke-linecap: round; }
+/* Conjunction = thick red bracket on the aspect circle, as astro-seek draws it
+   (Amata, point 2): radial legs + chord, square corners. */
+.amata-tn-wheel__aspect--conjunction {
+  stroke: var(--amata-tn-conjunction);
+  /* 0.6.0: = the thickest line tier, which grows past 4.2 units on the smallest phones */
+  stroke-width: var(--amata-tn-line-tight, 4.2px);
+  stroke-linecap: square;
+  stroke-linejoin: miter;
+  opacity: 1;
+}
+/* Every line SOLID (Round 3). Width by exactness, three tiers since 0.5.4 (Round 4),
+   on the orb the table prints: under 1° the conjunction mark's weight, 1°–4°59′
+   medium, from 5° thin — 4.2 : 2.1 : 1.05 on desktop, the thinner two floored on
+   small wheels (ChartWheel). Colours unchanged. */
+.amata-tn-wheel__aspect--opposition,
+.amata-tn-wheel__aspect--square      { stroke: var(--amata-tn-aspect-hard); }
+.amata-tn-wheel__aspect--trine,
+.amata-tn-wheel__aspect--sextile     { stroke: var(--amata-tn-aspect-soft); }
+.amata-tn-wheel__aspect--quincunx,
+.amata-tn-wheel__aspect--semisextile,
+.amata-tn-wheel__aspect--semisquare,
+.amata-tn-wheel__aspect--sesquiquadrate { stroke: var(--amata-tn-aspect-minor); }
+.amata-tn-wheel__aspect--medium      { stroke-width: var(--amata-tn-line-medium, 2.1px); opacity: 1; }
+.amata-tn-wheel__aspect--tight       { stroke-width: var(--amata-tn-line-tight, 4.2px); opacity: 1; }
+
+/* ---------------- Elements & modalities ---------------- */
+
+.amata-tn-dist {
+  margin-top: 0.5rem;
+}
+
+.amata-tn-dist__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1.25rem 2.5rem;
+}
+
+.amata-tn-dist__panel {
+  border: 1px solid color-mix(in oklab, var(--amata-tn-champagne) 45%, transparent);
+  border-radius: 3px;
+  padding: 1rem 1.25rem 1.15rem;
+  background: var(--amata-tn-surface-soft);
+}
+
+.amata-tn-dist__heading {
+  margin: 0 0 0.85rem;
+  font-family: var(--amata-tn-font-display);
+  font-size: 1.05rem;
+  font-weight: 400;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--amata-tn-ink-strong);
+}
+
+.amata-tn-dist__bars {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.amata-tn-dist__row {
+  display: grid;
+  grid-template-columns: 5.5rem 1fr 1.4rem 2.6rem;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.amata-tn-dist__label {
+  font-size: 0.875rem;
+  color: var(--amata-tn-ink);
+}
+
+.amata-tn-dist__track {
+  height: 12px;
+  border-radius: 2px;
+  background: color-mix(in oklab, var(--amata-tn-ink-strong) 8%, transparent);
+  overflow: hidden;
+}
+
+.amata-tn-dist__fill {
+  height: 100%;
+  border-radius: 2px;
+  min-width: 2px;
+  transition: width 0.4s ease;
+}
+
+.amata-tn-dist__fill--element-fire  { background: var(--amata-tn-element-fire); }
+.amata-tn-dist__fill--element-earth { background: var(--amata-tn-element-earth); }
+.amata-tn-dist__fill--element-air   { background: var(--amata-tn-element-air); }
+.amata-tn-dist__fill--element-water { background: var(--amata-tn-element-water); }
+
+.amata-tn-dist__fill--modality-cardinal { background: var(--amata-tn-accent); }
+.amata-tn-dist__fill--modality-fixed    { background: var(--amata-tn-ink-strong); }
+.amata-tn-dist__fill--modality-mutable  { background: var(--amata-tn-violet); }
+
+.amata-tn-dist__value {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--amata-tn-ink-strong);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+.amata-tn-dist__percent {
+  font-size: 0.78rem;
+  color: var(--amata-tn-ink-muted);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+.amata-tn-dist__note {
+  margin: 0.9rem 0 0;
+  font-size: 0.78rem;
+  color: var(--amata-tn-ink-muted);
+  font-style: italic;
+}
+
+/* ---------------- Table ---------------- */
+
+.amata-tn-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.92rem;
+}
+
+.amata-tn__positions-wrap,
+.amata-tn-aspects {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+.amata-tn__positions-wrap .amata-tn-table,
+.amata-tn-aspects__table { min-width: 100%; }
+
+@media (max-width: 640px) {
+  .amata-tn-table { font-size: 0.85rem; }
+  .amata-tn-table th,
+  .amata-tn-table td { padding: 0.45rem 0.4rem; }
+  /* Hide the Moto column on mobile — retrograde already shown inline as R */
+  .amata-tn__positions-wrap .amata-tn-table th:nth-child(5),
+  .amata-tn__positions-wrap .amata-tn-table td:nth-child(5) { display: none; }
+  /* Same for Approfondisci — the cards below carry the identical links and are
+     far easier to tap than a 6th column on a 360px screen. */
+  .amata-tn__positions-wrap .amata-tn-table th:nth-child(6),
+  .amata-tn__positions-wrap .amata-tn-table td:nth-child(6) { display: none; }
+  /* Force aspects to scroll horizontally — too wide for mobile */
+  .amata-tn-aspects__table { min-width: 500px; }
+}
+.amata-tn-table th,
+.amata-tn-table td {
+  text-align: left;
+  padding: 0.55rem 0.6rem;
+  border-bottom: 1px solid var(--amata-tn-line);
+}
+.amata-tn-table th {
+  font-weight: 500;
+  font-family: var(--amata-tn-font-display);
+  font-size: 0.95rem;
+  letter-spacing: 0.02em;
+  color: var(--amata-tn-ink-muted);
+  border-bottom-color: var(--amata-tn-line-strong);
+}
+.amata-tn-table tr:last-child td { border-bottom: none; }
+
+.amata-tn-table__planet,
+.amata-tn-table__sign {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.amata-tn-table__glyph {
+  display: inline-flex;
+  width: 1.4rem; height: 1.4rem;
+  align-items: center; justify-content: center;
+  font-size: 1.1rem;
+  font-family: var(--amata-tn-font-symbols);
+  font-weight: 500;
+}
+.amata-tn-table__planet--luminary .amata-tn-table__glyph { color: var(--amata-tn-accent); }
+
+/* Plain "R" tight against the planet glyph (0.5.0, point 5). The negative margin
+   cancels most of the row's 0.5rem flex gap so the R reads as part of the glyph. */
+.amata-tn-table__retro {
+  color: var(--amata-tn-ink-strong);
+  font-family: var(--amata-tn-font-body);
+  font-size: 0.8rem;
+  font-weight: 600;
+  margin-left: -0.55rem;
+  margin-right: -0.1rem;
+}
+
+/* ---------------- Tables wrapper ---------------- */
+
+.amata-tn__positions-wrap {
+  min-width: 0;
+}
+
+/* ---------------- Aspects table ---------------- */
+
+.amata-tn-aspects {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  margin-top: 0.5rem;
+}
+.amata-tn-aspects__table {
+  /* Aspects table uses 4 columns; the layout above made it a 2-col grid section */
+  display: table;
+  width: 100%;
+}
+.amata-tn-aspects__heading {
+  font-family: var(--amata-tn-font-display);
+  font-weight: 400;
+  font-size: 1.25rem;
+  color: var(--amata-tn-ink-strong);
+  margin: 0;
+  padding-bottom: 0.4rem;
+  border-bottom: 1px solid var(--amata-tn-line);
+}
+.amata-tn-aspects__empty {
+  color: var(--amata-tn-ink-muted);
+  font-style: italic;
+  margin: 0;
+}
+.amata-tn-aspects__cell {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+.amata-tn-aspects__glyph {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.4rem;
+  font-size: 1rem;
+  font-family: var(--amata-tn-font-symbols);
+}
+.amata-tn-aspects__name {
+  font-size: 0.88rem;
+  color: var(--amata-tn-ink-muted);
+}
+.amata-tn-aspects__cell--conjunction .amata-tn-aspects__glyph     { color: var(--amata-tn-aspect-neutral); }
+.amata-tn-aspects__cell--opposition .amata-tn-aspects__glyph,
+.amata-tn-aspects__cell--square .amata-tn-aspects__glyph          { color: var(--amata-tn-aspect-hard); }
+.amata-tn-aspects__cell--trine .amata-tn-aspects__glyph,
+.amata-tn-aspects__cell--sextile .amata-tn-aspects__glyph         { color: var(--amata-tn-aspect-soft); }
+.amata-tn-aspects__cell--quincunx .amata-tn-aspects__glyph,
+.amata-tn-aspects__cell--semisextile .amata-tn-aspects__glyph,
+.amata-tn-aspects__cell--semisquare .amata-tn-aspects__glyph,
+.amata-tn-aspects__cell--sesquiquadrate .amata-tn-aspects__glyph  { color: var(--amata-tn-aspect-minor); }
+
+/* Grouped by planet, astro-seek order (0.5.0, point 9): a stronger rule opens
+   each planet's block. */
+.amata-tn-aspects__table tr.amata-tn-aspects__group-start td {
+  border-top: 1.5px solid var(--amata-tn-line-strong);
+}
+
+.amata-tn-aspects__orb {
+  font-variant-numeric: tabular-nums;
+  color: var(--amata-tn-ink-muted);
+  white-space: nowrap;
+}
+.amata-tn-aspects__direction {
+  color: color-mix(in oklab, var(--amata-tn-ink) 40%, transparent);
+  font-size: 0.85rem;
+}
+
+/* ---------------- Fixed stars table ---------------- */
+
+.amata-tn-stars {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin-top: 1rem;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+.amata-tn-stars__heading {
+  font-family: var(--amata-tn-font-display);
+  font-weight: 400;
+  font-size: 1.25rem;
+  color: var(--amata-tn-ink-strong);
+  margin: 0;
+  padding-bottom: 0.4rem;
+  border-bottom: 1px solid var(--amata-tn-line);
+}
+.amata-tn-stars__subtitle {
+  margin: 0 0 0.5rem;
+  font-size: 0.85rem;
+  color: var(--amata-tn-ink-muted);
+  font-style: italic;
+}
+.amata-tn-stars__empty {
+  color: var(--amata-tn-ink-muted);
+  font-style: italic;
+  margin: 0;
+  padding: 0.5rem 0;
+}
+.amata-tn-stars__table { min-width: 100%; }
+
+.amata-tn-stars__star {
+  display: flex;
+  flex-direction: column;
+  gap: 0.05rem;
+}
+.amata-tn-stars__name {
+  font-weight: 500;
+  color: var(--amata-tn-ink-strong);
+}
+.amata-tn-stars__note {
+  font-size: 0.75rem;
+  color: var(--amata-tn-ink-muted);
+  font-style: italic;
+}
+.amata-tn-stars__star--royal .amata-tn-stars__name      { color: var(--amata-tn-accent); }
+.amata-tn-stars__star--behenian .amata-tn-stars__name   { color: var(--amata-tn-violet); }
+
+.amata-tn-stars__position {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  white-space: nowrap;
+}
+.amata-tn-stars__sign-glyph--fire  { color: var(--amata-tn-element-fire); }
+.amata-tn-stars__sign-glyph--earth { color: var(--amata-tn-element-earth); }
+.amata-tn-stars__sign-glyph--air   { color: var(--amata-tn-element-air); }
+.amata-tn-stars__sign-glyph--water { color: var(--amata-tn-element-water); }
+
+@media (max-width: 640px) {
+  .amata-tn-stars__table { min-width: 600px; }
+}
+
+/* ---------------- CTA ---------------- */
+
+.amata-tn__cta {
+  margin-top: 1rem;
+  padding: 1.4rem 1.2rem;
+  text-align: center;
+  border-top: 1px solid var(--amata-tn-line);
+}
+.amata-tn__cta {
+  background: color-mix(in oklab, var(--amata-tn-champagne) 18%, transparent);
+  border-radius: 3px;
+  padding: 1.8rem 1.5rem;
+  border-top: none;
+}
+.amata-tn__cta-heading {
+  margin: 0 0 1rem;
+  font-family: var(--amata-tn-font-display);
+  font-size: 1.35rem;
+  line-height: 1.3;
+  color: var(--amata-tn-ink-strong);
+}
+.amata-tn__cta-button {
+  display: inline-block;
+  padding: 0.75rem 1.5rem;
+  background: var(--amata-tn-accent);
+  color: var(--amata-tn-surface);
+  text-decoration: none;
+  border-radius: 3px;
+  font-size: 0.95rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  transition: background-color 0.15s ease;
+}
+.amata-tn__cta-button:hover { background: color-mix(in oklab, var(--amata-tn-accent) 85%, black); }
+
+/* ---------------- Form ---------------- */
+
+.amata-tn__form-section,
+.amata-tn__chart-section {
+  display: block;
+}
+
+.amata-tn__chart-section[hidden] { display: none; }
+
+.amata-tn-form {
+  display: grid;
+  gap: 1.4rem;
+  max-width: 640px;
+  margin: 0 auto;
+}
+
+.amata-tn-form__field {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.amata-tn-form__label {
+  font-family: var(--amata-tn-font-display);
+  font-size: 1.25rem;
+  color: var(--amata-tn-ink-strong);
+  letter-spacing: 0.01em;
+}
+
+/* 0.7.1: minmax(0, ...) lets the boxes shrink when the form is narrower than 5+5+7 rem (a 320 px phone),
+   so the date row no longer widens the whole form past its card; at every wider width they stay 5/5/7 rem. */
+.amata-tn-form__date-grid,
+.amata-tn-form__time-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 5rem) minmax(0, 5rem) minmax(0, 7rem);
+  gap: 0.6rem;
+}
+.amata-tn-form__time-grid { grid-template-columns: minmax(0, 5rem) minmax(0, 5rem); }
+
+.amata-tn-form__num-wrap {
+  display: grid;
+  gap: 0.2rem;
+}
+.amata-tn-form__num-label {
+  font-size: 0.75rem;
+  color: var(--amata-tn-ink-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.amata-tn-form__num,
+.amata-tn-form__select,
+.amata-tn-place__input,
+.amata-tn-place__manual-input {
+  width: 100%;
+  padding: 0.65rem 0.8rem;
+  font-size: 1rem;
+  font-family: inherit;
+  font-weight: 400;
+  color: var(--amata-tn-ink);
+  background: var(--amata-tn-surface);
+  border: 1px solid var(--amata-tn-line-strong);
+  border-radius: 3px;
+  outline: none;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.amata-tn-form__num:focus,
+.amata-tn-form__select:focus,
+.amata-tn-place__input:focus,
+.amata-tn-place__manual-input:focus {
+  border-color: var(--amata-tn-ink-strong);
+  box-shadow: 0 0 0 3px color-mix(in oklab, var(--amata-tn-ink-strong) 18%, transparent);
+}
+
+.amata-tn-form__num {
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+  -moz-appearance: textfield;
+}
+.amata-tn-form__num::-webkit-outer-spin-button,
+.amata-tn-form__num::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+.amata-tn-form__unknown-time {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+  font-size: 0.85rem;
+  color: var(--amata-tn-ink-muted);
+  cursor: pointer;
+  margin-top: 0.25rem;
+}
+.amata-tn-form__unknown-time input { margin-top: 0.2rem; }
+
+.amata-tn-form__submit {
+  justify-self: start;
+  padding: 0.75rem 1.5rem;
+  font-size: 0.95rem;
+  font-family: var(--amata-tn-font-body);
+  font-weight: 500;
+  color: var(--amata-tn-surface);
+  background: var(--amata-tn-accent);
+  border: none;
+  border-radius: 3px;
+  cursor: pointer;
+  letter-spacing: 0.02em;
+  transition: background-color 0.15s ease, transform 0.05s ease;
+}
+.amata-tn-form__submit:hover:not(:disabled) {
+  background: color-mix(in oklab, var(--amata-tn-accent) 85%, black);
+}
+.amata-tn-form__submit:active:not(:disabled) { transform: translateY(1px); }
+.amata-tn-form__submit:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.amata-tn-form__error {
+  padding: 0.7rem 1rem;
+  /* 0.8.1 (QA F2): solid colours. The accent on its own 10% tint measured 3.04:1; a dark brick
+     on a solid blush passes 4.5:1 and stays measurable (no colour-mix). The accent keeps the rule. */
+  background: #FDF0EB;
+  color: #8A2A12;
+  border-left: 3px solid var(--amata-tn-accent);
+  border-radius: 4px;
+  font-size: 0.9rem;
+}
+
+/* ---------------- Place autocomplete ---------------- */
+
+.amata-tn-place {
+  display: grid;
+  gap: 0.4rem;
+}
+
+.amata-tn-place__input-wrap {
+  position: relative;
+}
+
+.amata-tn-place__dropdown {
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 0;
+  right: 0;
+  margin: 0;
+  padding: 0.25rem 0;
+  list-style: none;
+  background: var(--amata-tn-surface);
+  border: 1px solid var(--amata-tn-line-strong);
+  border-radius: 4px;
+  box-shadow: 0 6px 24px color-mix(in oklab, var(--amata-tn-ink) 15%, transparent);
+  z-index: 10;
+  max-height: 18rem;
+  overflow-y: auto;
+}
+.amata-tn-place__dropdown[hidden] { display: none; }
+
+.amata-tn-place__option {
+  display: flex;
+  flex-direction: column;
+  padding: 0.5rem 0.8rem;
+  cursor: pointer;
+  border-bottom: 1px solid color-mix(in oklab, var(--amata-tn-line) 50%, transparent);
+}
+.amata-tn-place__option:last-child { border-bottom: none; }
+.amata-tn-place__option:hover,
+.amata-tn-place__option.is-focused {
+  background: color-mix(in oklab, var(--amata-tn-accent) 8%, transparent);
+}
+.amata-tn-place__option--loading,
+.amata-tn-place__option--empty {
+  cursor: default;
+  font-style: italic;
+  color: var(--amata-tn-ink-muted);
+}
+.amata-tn-place__option--loading:hover,
+.amata-tn-place__option--empty:hover { background: transparent; }
+.amata-tn-place__option-name {
+  font-size: 0.95rem;
+  color: var(--amata-tn-ink);
+}
+.amata-tn-place__option-meta {
+  font-size: 0.78rem;
+  color: var(--amata-tn-ink-muted);
+}
+
+.amata-tn-place__status {
+  font-size: 0.8rem;
+  min-height: 1.1rem;
+  color: var(--amata-tn-ink-muted);
+}
+.amata-tn-place__status[data-kind="ok"] { color: color-mix(in oklab, var(--amata-tn-element-earth) 80%, var(--amata-tn-ink)); }
+.amata-tn-place__status[data-kind="error"] { color: #8A2A12; } /* 0.8.1 F2: was the accent (3.7:1 on white) */
+.amata-tn-place__status[data-kind="warn"] { color: #7A4A00; } /* 0.8.1 F10: a valid but unlikely time zone */
+
+.amata-tn-place__manual-toggle {
+  font-size: 0.8rem;
+  color: var(--amata-tn-ink-muted);
+  text-decoration: underline;
+  cursor: pointer;
+}
+.amata-tn-place__manual-toggle:hover { color: var(--amata-tn-accent); }
+
+.amata-tn-place__manual {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1.5fr;
+  gap: 0.6rem;
+  padding: 0.8rem;
+  background: color-mix(in oklab, var(--amata-tn-ink) 3%, transparent);
+  border-radius: 4px;
+  margin-top: 0.3rem;
+}
+.amata-tn-place__manual[hidden] { display: none; }
+.amata-tn-place__manual-field {
+  display: grid;
+  gap: 0.2rem;
+}
+.amata-tn-place__manual-field span {
+  font-size: 0.72rem;
+  color: var(--amata-tn-ink-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+@media (max-width: 640px) {
+  .amata-tn-place__manual { grid-template-columns: 1fr; }
+}
+
+
+/* ---------------- Approfondimenti ---------------- */
+
+.amata-tn-table__links {
+  display: inline-flex;
+  gap: 0.5rem;
+  align-items: baseline;
+  white-space: nowrap;
+}
+/* !important is deliberate here, and it is not laziness.
+   The widget's own Elementor container on the calculator page carries a page-level
+   link colour:
+       .elementor-11044 .elementor-element.elementor-element-80288ca a { color: #fff }
+   set during the original build so the CTA button reads white. At (0,3,1) it beats any
+   sane class selector we could write, and it painted these links white-on-white — they
+   were in the page, correctly resolved, and completely invisible.
+   Chasing it with a longer selector only works until someone restyles that container
+   again, so the component asserts its own colours instead. Scoped to our namespaced
+   classes, nothing else on the page is affected. */
+.amata-tn-table__link {
+  color: var(--amata-tn-violet) !important;
+  text-decoration: none;
+  font-size: 0.88em;
+  border-bottom: 1px solid color-mix(in oklab, var(--amata-tn-violet) 55%, transparent);
+}
+.amata-tn-table__link:hover,
+.amata-tn-table__link:focus-visible {
+  color: var(--amata-tn-accent) !important;
+  border-bottom-color: var(--amata-tn-accent);
+}
+
+.amata-tn__deep-dive {
+  margin-top: 2.5rem;
+  padding-top: 2rem;
+  border-top: 1px solid var(--amata-tn-line);
+}
+.amata-tn__dd-title {
+  margin: 0 0 0.5rem;
+  font-family: var(--amata-tn-font-display);
+  font-size: clamp(1.3rem, 2.4vw, 1.75rem);
+  line-height: 1.25;
+  color: var(--amata-tn-ink-strong);
+}
+.amata-tn__dd-intro {
+  margin: 0 0 1.6rem;
+  max-width: 46em;
+  color: var(--amata-tn-ink-muted);
+  font-size: 0.95rem;
+}
+.amata-tn__dd-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr));
+  gap: 0.9rem;
+}
+.amata-tn__dd-card {
+  padding: 0.95rem 1.05rem;
+  border: 1px solid var(--amata-tn-line);
+  border-radius: 3px;
+  background: var(--amata-tn-surface-soft);
+}
+.amata-tn__dd-head {
+  color: var(--amata-tn-ink-strong) !important;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.4rem;
+  margin: 0 0 0.6rem;
+  font-family: var(--amata-tn-font-body);
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: var(--amata-tn-ink-strong);
+}
+.amata-tn__dd-glyph {
+  font-family: 'Amata TN Symbols', 'Noto Sans Symbols 2', var(--amata-tn-font-body);
+  font-size: 1.05em;
+  color: var(--amata-tn-accent);
+}
+.amata-tn__dd-house {
+  font-size: 0.8em;
+  font-weight: 400;
+  color: var(--amata-tn-ink-muted);
+}
+.amata-tn__dd-house::before { content: '· '; }
+.amata-tn__dd-links {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+.amata-tn__dd-link {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.35rem;
+  color: var(--amata-tn-violet) !important;   /* see the note above the table links */
+  text-decoration: none;
+  font-size: 0.92rem;
+  line-height: 1.4;
+}
+.amata-tn__dd-link:hover,
+.amata-tn__dd-link:focus-visible {
+  color: var(--amata-tn-accent) !important;
+  text-decoration: underline;
+}
+.amata-tn__dd-arrow { transition: transform 0.15s ease; }
+.amata-tn__dd-link:hover .amata-tn__dd-arrow { transform: translateX(2px); }
+
+@media (prefers-reduced-motion: reduce) {
+  .amata-tn__dd-arrow { transition: none; }
+  .amata-tn__dd-link:hover .amata-tn__dd-arrow { transform: none; }
+}
+
+/* ---------------- Static article index (server-rendered) ----------------
+   This block lives OUTSIDE .amata-tn, so it cannot inherit the tokens scoped
+   there — it reads the Elementor kit variables directly, with the same
+   fallbacks, so it still matches the brand if the kit ever moves. */
+
+.amata-tn-index {
+  margin: 2.5rem auto 0;
+  max-width: 1140px;
+  padding: 1.6rem clamp(1rem, 3vw, 3rem) 0;
+  border-top: 1px solid color-mix(in oklab, var(--e-global-color-primary, #1B1A77) 14%, transparent);
+  font-family: var(--e-global-typography-text-font-family, 'Poppins', system-ui, sans-serif);
+}
+.amata-tn-index__title {
+  margin: 0 0 0.9rem;
+  font-family: var(--e-global-typography-primary-font-family, 'DM Serif Display', Georgia, serif);
+  font-size: clamp(1.2rem, 2.2vw, 1.5rem);
+  color: var(--e-global-color-primary, #1B1A77);
+}
+.amata-tn-index__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr));
+  gap: 0.35rem 1.2rem;
+}
+.amata-tn-index__list a {
+  color: var(--e-global-color-secondary, #6F53B1) !important;
+  text-decoration: none;
+  font-size: 0.9rem;
+  line-height: 1.6;
+}
+.amata-tn-index__list a:hover,
+.amata-tn-index__list a:focus-visible {
+  color: var(--e-global-color-accent, #E8532E) !important;
+  text-decoration: underline;
+}
+
+/* ======================================================================
+   0.6.0
+   ====================================================================== */
+
+/* #2563: the birth form steps aside once a result is on screen */
+.amata-tn__form-section[hidden] { display: none; }
+
+/* "Modifica i dati" is a real <button> since 0.6.0 (it never navigated). The theme's
+   button:hover / :focus rules are (0,1,1) and would paint it; every state is restated
+   on the class at (0,2,0). */
+.amata-tn .amata-tn__modify-link,
+.amata-tn .amata-tn__modify-link:hover,
+.amata-tn .amata-tn__modify-link:focus,
+.amata-tn .amata-tn__modify-link:active {
+  background: transparent;
+  box-shadow: none;
+  border: 0;
+  border-bottom: 1px solid color-mix(in oklab, var(--amata-tn-ink-strong) 30%, transparent);
+  border-radius: 0;
+  padding: 4px 0 2px;  /* a 24 px target at least (SC 2.5.8) */
+  font-family: var(--amata-tn-font-body);
+  line-height: 1.4;
+  cursor: pointer;
+  text-transform: none;
+  letter-spacing: 0;
+}
+.amata-tn .amata-tn__modify-link { color: var(--amata-tn-ink-strong); }
+.amata-tn .amata-tn__modify-link:hover,
+.amata-tn .amata-tn__modify-link:focus-visible {
+  color: #C33E1C;
+  border-bottom-color: #C33E1C;
+}
+.amata-tn .amata-tn__modify-link:focus-visible,
+.amata-tn .amata-tn__notice-action:focus-visible,
+.amata-tn .amata-tn-scroll__frame:focus-visible,
+.amata-tn .amata-tn-asc__read:focus-visible,
+.amata-tn .amata-tn-asc__next a:focus-visible {
+  outline: 2px solid var(--amata-tn-ink-strong);
+  outline-offset: 3px;
+  box-shadow: 0 0 0 5px var(--amata-tn-surface);
+}
+.amata-tn__title:focus { outline: none; }
+
+/* #2485: the doubled-hour notice carries its own switch */
+.amata-tn__notice--overlap { display: flex; flex-direction: column; align-items: flex-start; gap: 0.55rem; }
+.amata-tn__notice-text { margin: 0; }
+.amata-tn .amata-tn__notice-action,
+.amata-tn .amata-tn__notice-action:hover,
+.amata-tn .amata-tn__notice-action:focus,
+.amata-tn .amata-tn__notice-action:active {
+  background: var(--amata-tn-surface);
+  border: 1px solid var(--amata-tn-ink-strong);
+  border-radius: 3px;
+  padding: 0.45rem 0.85rem;
+  min-height: 44px;
+  font-family: var(--amata-tn-font-body);
+  font-size: 0.85rem;
+  font-weight: 500;
+  line-height: 1.3;
+  color: var(--amata-tn-ink-strong);
+  cursor: pointer;
+  text-transform: none;
+  letter-spacing: 0.01em;
+  box-shadow: none;
+}
+.amata-tn .amata-tn__notice-action:hover { border-color: #C33E1C; color: #C33E1C; }
+
+/* #2563: wide tables scroll inside their own frame, with a visible hint above it */
+.amata-tn-scroll { position: relative; min-width: 0; }
+.amata-tn-scroll__hint {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin: 0 0 0.4rem;
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--amata-tn-ink-strong);
+  letter-spacing: 0.01em;
+}
+.amata-tn-scroll__hint[hidden] { display: none; }
+.amata-tn-scroll__arrow { color: #C33E1C; font-size: 1rem; line-height: 1; }
+.amata-tn-scroll__frame {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  min-width: 0;
+}
+.amata-tn-scroll::after {
+  content: "";
+  position: absolute;
+  top: 0; right: 0; bottom: 0;
+  width: 1.6rem;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+  background: linear-gradient(to right, color-mix(in oklab, var(--amata-tn-surface) 0%, transparent), var(--amata-tn-surface));
+}
+.amata-tn-scroll--more::after { opacity: 1; }
+/* the frames scroll now, not the sections around them (the headings stay put) */
+.amata-tn__positions-wrap,
+.amata-tn-aspects,
+.amata-tn-stars { overflow-x: visible; }
+@media (prefers-reduced-motion: reduce) {
+  .amata-tn-scroll::after { transition: none; }
+}
+
+/* ---------------- Ascendant calculator (amata_ascendant) ---------------- */
+
+.amata-tn-form__unknown-note {
+  margin: 0.2rem 0 0;
+  padding: 0.65rem 0.9rem;
+  font-size: 0.9rem;
+  line-height: 1.5;
+  color: var(--amata-tn-ink);
+  background: color-mix(in oklab, var(--amata-tn-champagne) 18%, transparent);
+  border-left: 3px solid #C33E1C;
+  border-radius: 3px;
+}
+.amata-tn-form__unknown-note[hidden] { display: none; }
+.amata-tn-form__unknown-text { display: block; }
+.amata-tn .amata-tn-form__unknown-action {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-top: 0.15rem;
+  color: var(--amata-tn-ink-strong) !important;
+  font-weight: 500;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.amata-tn .amata-tn-form__unknown-action:hover,
+.amata-tn .amata-tn-form__unknown-action:focus-visible { color: #C33E1C !important; }
+.amata-tn .amata-tn-form__title {
+  margin: 0;
+  font-family: var(--amata-tn-font-display);
+  font-weight: 400;
+  font-size: clamp(1.6rem, 4.5vw, 2.1rem);
+  line-height: 1.15;
+  color: var(--amata-tn-ink-strong);
+}
+.amata-tn-form__hint {
+  margin: 0.1rem 0 0;
+  font-size: 0.85rem;
+  line-height: 1.5;
+  color: var(--amata-tn-ink);
+}
+.amata-tn-form__num:disabled { opacity: 0.45; cursor: not-allowed; }
+
+.amata-tn--asc .amata-tn__shell--asc { max-width: 880px; }
+.amata-tn-asc { display: flex; flex-direction: column; gap: 1.6rem; }
+.amata-tn-asc[hidden] { display: none; }
+
+.amata-tn-asc__results {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.9rem;
+}
+@media (min-width: 720px) {
+  .amata-tn-asc__results { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .amata-tn-asc__card--main { grid-column: 1 / -1; }
+}
+
+.amata-tn-asc__card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  padding: 1.1rem 1.2rem 1.15rem;
+  background: var(--amata-tn-surface-soft);
+  border: 1px solid var(--amata-tn-line);
+  border-radius: 3px;
+  min-width: 0;
+}
+.amata-tn-asc__card--main {
+  padding: 1.4rem 1.4rem 1.5rem;
+  background: color-mix(in oklab, var(--amata-tn-champagne) 16%, var(--amata-tn-surface));
+  border-color: color-mix(in oklab, var(--amata-tn-champagne) 60%, transparent);
+  border-top: 3px solid var(--amata-tn-accent);
+}
+.amata-tn .amata-tn-asc__label {
+  margin: 0;
+  font-family: var(--amata-tn-font-body);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  line-height: 1.4;
+  color: var(--amata-tn-ink-strong);
+}
+.amata-tn-asc__sign {
+  display: flex;
+  align-items: baseline;
+  gap: 0.55rem;
+  margin: 0.15rem 0 0;
+  font-family: var(--amata-tn-font-display);
+  font-size: clamp(1.9rem, 6.5vw, 2.4rem);
+  line-height: 1.1;
+  color: var(--amata-tn-ink-strong);
+}
+.amata-tn-asc__card--main .amata-tn-asc__sign { font-size: clamp(2.4rem, 9vw, 3.4rem); }
+.amata-tn-asc__glyph {
+  font-family: "Noto Sans Symbols 2", "Segoe UI Symbol", "Apple Symbols", serif;
+  font-size: 0.8em;
+  line-height: 1;
+}
+.amata-tn-asc__glyph--fire  { color: var(--amata-tn-element-fire); }
+.amata-tn-asc__glyph--earth { color: color-mix(in oklab, var(--amata-tn-element-earth) 70%, var(--amata-tn-ink)); }
+.amata-tn-asc__glyph--air   { color: var(--amata-tn-violet); }
+.amata-tn-asc__glyph--water { color: var(--amata-tn-element-water); }
+.amata-tn-asc__sign-name { min-width: 0; overflow-wrap: anywhere; }
+.amata-tn-asc__lead {
+  margin: 0.1rem 0 0;
+  font-size: 1rem;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.5;
+  color: var(--amata-tn-ink);
+}
+.amata-tn-asc__card--main .amata-tn-asc__lead { font-size: 1.08rem; }
+.amata-tn-asc__ruler,
+.amata-tn-asc__aside {
+  margin: 0.35rem 0 0;
+  font-size: 0.95rem;
+  line-height: 1.55;
+  color: var(--amata-tn-ink);
+}
+.amata-tn-asc__aside { font-size: 0.88rem; font-style: italic; }
+.amata-tn .amata-tn-asc__nearby-link {
+  color: var(--amata-tn-violet) !important;
+  font-weight: 500;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.amata-tn .amata-tn-asc__nearby-link:hover,
+.amata-tn .amata-tn-asc__nearby-link:focus-visible { color: #C33E1C !important; }
+.amata-tn-asc__nearby {
+  margin: 0.45rem 0 0;
+  padding: 0.5rem 0.75rem;
+  font-size: 0.85rem;
+  line-height: 1.5;
+  color: var(--amata-tn-ink);
+  background: var(--amata-tn-surface);
+  border-left: 3px solid var(--amata-tn-champagne);
+  border-radius: 3px;
+}
+.amata-tn .amata-tn-asc__read {
+  align-self: flex-start;
+  /* 0.6.1 (#3133): inline-block, so a link that wraps keeps its arrow after the last word */
+  display: inline-block;
+  max-width: 100%;
+  min-height: 44px;
+  padding-top: 0.55rem;
+  margin-top: 0.35rem;
+  color: var(--amata-tn-violet) !important;   /* a page-level link colour must not repaint it (see the table links) */
+  text-decoration: none;
+  font-size: 0.95rem;
+  font-weight: 500;
+  border-bottom: 1px solid color-mix(in oklab, var(--amata-tn-violet) 55%, transparent);
+}
+.amata-tn .amata-tn-asc__read:hover,
+.amata-tn .amata-tn-asc__read:focus-visible {
+  color: #C33E1C !important;
+  border-bottom-color: #C33E1C;
+}
+.amata-tn-asc__arrow { transition: transform 0.15s ease; display: inline-block; }
+.amata-tn-asc__read:hover .amata-tn-asc__arrow { transform: translateX(2px); }
+
+.amata-tn-asc__next {
+  padding: 1.6rem 1.4rem;
+  text-align: center;
+  background: color-mix(in oklab, var(--amata-tn-champagne) 18%, transparent);
+  border-radius: 3px;
+}
+.amata-tn-asc__next-heading {
+  margin: 0 0 0.5rem;
+  font-family: var(--amata-tn-font-display);
+  font-size: 1.35rem;
+  line-height: 1.3;
+  color: var(--amata-tn-ink-strong);
+}
+.amata-tn-asc__next-text {
+  margin: 0 auto 1.1rem;
+  max-width: 36em;
+  font-size: 0.95rem;
+  color: var(--amata-tn-ink);
+}
+.amata-tn-asc__next-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 0.6rem 1.4rem;
+}
+.amata-tn .amata-tn-asc__next-primary { color: var(--amata-tn-surface) !important; min-height: 44px; display: inline-flex; align-items: center; }
+.amata-tn .amata-tn-asc__next-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--amata-tn-ink-strong) !important;
+  font-size: 0.95rem;
+  font-weight: 500;
+  text-decoration: none;
+  border-bottom: 1px solid color-mix(in oklab, var(--amata-tn-ink-strong) 35%, transparent);
+}
+.amata-tn .amata-tn-asc__next-link:hover,
+.amata-tn .amata-tn-asc__next-link:focus-visible { color: #C33E1C !important; border-bottom-color: #C33E1C; }
+@media (max-width: 640px) {
+  .amata-tn-asc__next { padding: 1.3rem 1rem; }
+  .amata-tn-asc__next-actions { flex-direction: column; gap: 0.5rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .amata-tn-asc__arrow { transition: none; }
+  .amata-tn-asc__read:hover .amata-tn-asc__arrow { transform: none; }
+}
+
+/* ---------------- Share (ascendant result, 0.6.0) ---------------- */
+
+.amata-tn-share { display: flex; flex-direction: column; align-items: flex-start; gap: 0.5rem; }
+.amata-tn-share__row { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+.amata-tn .amata-tn-share__button,
+.amata-tn .amata-tn-share__button:hover,
+.amata-tn .amata-tn-share__button:focus,
+.amata-tn .amata-tn-share__button:active {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0.6rem 1.15rem;
+  background: var(--amata-tn-surface);
+  border: 1px solid var(--amata-tn-ink-strong);
+  border-radius: 3px;
+  box-shadow: none;
+  font-family: var(--amata-tn-font-body);
+  font-size: 0.92rem;
+  font-weight: 500;
+  line-height: 1.3;
+  color: var(--amata-tn-ink-strong);
+  cursor: pointer;
+  text-transform: none;
+  letter-spacing: 0.01em;
+}
+.amata-tn .amata-tn-share__button--primary,
+.amata-tn .amata-tn-share__button--primary:hover,
+.amata-tn .amata-tn-share__button--primary:focus,
+.amata-tn .amata-tn-share__button--primary:active { border-width: 2px; padding: calc(0.6rem - 1px) calc(1.15rem - 1px); }
+.amata-tn .amata-tn-share__button:hover { border-color: #C33E1C; color: #C33E1C; }
+.amata-tn .amata-tn-share__button:focus-visible {
+  outline: 2px solid var(--amata-tn-ink-strong);
+  outline-offset: 3px;
+}
+.amata-tn-share__status { margin: 0; font-size: 0.85rem; color: var(--amata-tn-ink); }
+.amata-tn-share__status:empty { display: none; }
+.amata-tn-share__url {
+  width: 100%;
+  min-width: 0;
+  padding: 0.55rem 0.7rem;
+  font: inherit;
+  font-size: 0.85rem;
+  border: 1px solid var(--amata-tn-line-strong);
+  border-radius: 3px;
+}
+
+/* 0.6.0: the birth line under the result heading reaches AA on the white shell (it was
+   4.43 : 1 at the 60 % ink mix; measured on painted pixels by the 0.6.0 gate) */
+.amata-tn .amata-tn__subtitle { color: color-mix(in oklab, var(--amata-tn-ink) 74%, transparent); }
+
+/* ---------------- Ascendant result: Descendant, no-time state (0.6.0) ---------------- */
+
+.amata-tn-asc__lead strong,
+.amata-tn-asc__ruler strong { font-weight: 600; color: var(--amata-tn-ink-strong); }
+.amata-tn-asc__deg {
+  margin-left: 0.15em;
+  font-family: var(--amata-tn-font-body);
+  font-size: 0.55em;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  color: var(--amata-tn-ink);
+  align-self: center;
+}
+.amata-tn-asc__or {
+  font-family: var(--amata-tn-font-body);
+  font-size: 0.45em;
+  font-weight: 400;
+  color: var(--amata-tn-ink);
+  align-self: center;
+}
+/* the Descendant: under the three cards, smaller than them */
+.amata-tn-asc__card--strip {
+  padding: 0.85rem 1.1rem 0.9rem;
+  background: var(--amata-tn-surface);
+  border-style: dashed;
+}
+.amata-tn-asc__card--strip .amata-tn-asc__sign { font-size: clamp(1.35rem, 4.6vw, 1.6rem); }
+.amata-tn-asc__card--strip .amata-tn-asc__lead { font-size: 0.95rem; }
+.amata-tn-asc__note {
+  margin: 0.15rem 0 0;
+  max-width: 44em;
+  font-size: 0.85rem;
+  line-height: 1.5;
+  color: var(--amata-tn-ink);
+}
+/* no birth time: the line in the Ascendant's place */
+.amata-tn-asc__card--no-time .amata-tn-asc__lead { font-weight: 400; }
+.amata-tn-asc__lead--changed { font-weight: 400; }
+
+/* 0.6.0: the opt-in to keep the birth data on this device (unticked by default) */
+.amata-tn-form__remember-wrap { display: grid; gap: 0.15rem; margin-bottom: -0.4rem; }
+.amata-tn-form__remember {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+  font-size: 0.85rem;
+  color: var(--amata-tn-ink);
+  cursor: pointer;
+}
+.amata-tn-form__remember-wrap .amata-tn-form__hint { margin-left: 1.6rem; font-size: 0.8rem; }
+.amata-tn-form__remember input { margin-top: 0.2rem; }
+
+/* ================= 0.7.0 — transits, asteroids, equalised glyphs ================= */
+
+.amata-tn {
+  /* the transit ring (Amata, point 3): a soft blush band; glyphs, R and ticks in a deeper
+     rose, 4.79 : 1 on the band (WCAG 3:1 for graphics, and 4.5:1 too) */
+  --amata-tn-transit-band: #F7DDE6;
+  --amata-tn-transit-ink:  #B0305F;
+}
+
+/* the band and its sign lines, under everything */
+.amata-tn-wheel__transit-fill { fill: var(--amata-tn-transit-band); stroke: none; }
+.amata-tn-wheel__transit-edge { stroke: color-mix(in oklab, var(--amata-tn-transit-ink) 45%, transparent); stroke-width: 1.2; }
+.amata-tn-wheel__transit-sign-line { stroke: color-mix(in oklab, var(--amata-tn-transit-ink) 30%, transparent); stroke-width: 1; }
+.amata-tn-wheel__transit-marker {
+  stroke: var(--amata-tn-transit-ink);
+  stroke-width: var(--amata-tn-marker-w, 2.4px);
+  stroke-linecap: butt;
+}
+.amata-tn-wheel__transit-connector {
+  stroke: color-mix(in oklab, var(--amata-tn-transit-ink) 60%, transparent);
+  stroke-width: var(--amata-tn-connector-w, 1px);
+}
+/* glyph and R: the halo is the band's own colour, so a sign line under them never cuts them */
+.amata-tn-wheel__transit-glyph,
+.amata-tn-wheel__transit-retro {
+  paint-order: stroke;
+  stroke: var(--amata-tn-transit-band);
+  stroke-linejoin: round;
+  fill: var(--amata-tn-transit-ink);
+}
+.amata-tn-wheel__transit-glyph {
+  font-size: 28px; /* the real size is set on each glyph (equalised, follows the screen) */
+  font-family: var(--amata-tn-font-symbols);
+  font-weight: 500;
+  stroke-width: 5px;
+}
+.amata-tn-wheel__transit-glyph--luminary { font-weight: 600; }
+.amata-tn-wheel__transit-retro {
+  font-family: var(--amata-tn-font-body);
+  font-weight: 600;
+  stroke-width: 3.5px;
+}
+
+/* the asteroids in the planet band (switch "Mostra asteroidi"): a glyph where the bundled
+   font has one, a two-letter code in the "Vx" style otherwise; violet, a step back from
+   the planets */
+.amata-tn-wheel__planet-glyph--asteroid { fill: var(--amata-tn-violet); }
+.amata-tn-wheel__planet-glyph--code {
+  font-family: var(--amata-tn-font-body);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+/* ---------------- wheel controls ---------------- */
+
+.amata-tn__wheel-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1.5rem;
+  margin: 0 0 -1rem;
+  font-size: 0.9rem;
+}
+.amata-tn__switch {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  min-height: 44px;
+  cursor: pointer;
+  color: var(--amata-tn-ink);
+  font-weight: 400;
+}
+/* the real checkbox, invisible but on top of the track: taps and Space toggle it */
+.amata-tn__switch-input {
+  position: absolute;
+  left: 0; top: 50%;
+  width: 2.6rem; height: 1.5rem;
+  margin: 0;
+  transform: translateY(-50%);
+  opacity: 0;
+  cursor: pointer;
+}
+.amata-tn__switch-track {
+  position: relative;
+  flex: 0 0 auto;
+  width: 2.6rem;
+  height: 1.5rem;
+  border-radius: 999px;
+  background: color-mix(in oklab, var(--amata-tn-ink-strong) 28%, #ffffff);
+  transition: background-color 0.3s ease-out;
+}
+.amata-tn__switch-track::after {
+  content: '';
+  position: absolute;
+  top: 0.2rem; left: 0.2rem;
+  width: 1.1rem; height: 1.1rem;
+  border-radius: 50%;
+  background: #ffffff;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
+  transition: transform 0.3s ease-out;
+}
+.amata-tn__switch-input:checked + .amata-tn__switch-track { background: var(--amata-tn-ink-strong); }
+.amata-tn__switch--transits .amata-tn__switch-input:checked + .amata-tn__switch-track { background: var(--amata-tn-transit-ink); }
+.amata-tn__switch-input:checked + .amata-tn__switch-track::after { transform: translateX(1.1rem); }
+.amata-tn__switch-input:focus-visible + .amata-tn__switch-track {
+  outline: 2px solid var(--amata-tn-ink-strong);
+  outline-offset: 3px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .amata-tn__switch-track,
+  .amata-tn__switch-track::after { transition: none; }
+}
+
+.amata-tn__transit-date {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.amata-tn__transit-date[hidden] { display: none; }
+/* round 4: with the ring off the day field is disabled and greyed */
+.amata-tn__transit-date--off label { color: color-mix(in oklab, var(--amata-tn-ink) 45%, transparent); }
+.amata-tn__transit-date-input:disabled { opacity: 0.45; cursor: not-allowed; }
+.amata-tn__transit-date-msg {
+  flex: 1 0 100%;
+  margin: 0;
+  font-size: 0.8rem;
+  color: #B3261E; /* 6.5:1 on white */
+}
+.amata-tn__transit-date-msg[hidden] { display: none; }
+/* round 4 (QA flag a): on a phone the transit note shows once, above the wheel */
+@media (max-width: 640px) {
+  .amata-tn-transits__note { display: none; }
+}
+.amata-tn__transit-date label { color: var(--amata-tn-ink); }
+.amata-tn__transit-date-input {
+  min-height: 44px;
+  padding: 0.35rem 0.6rem;
+  font: inherit;
+  font-size: 0.95rem;
+  color: var(--amata-tn-ink);
+  background: var(--amata-tn-surface);
+  border: 1px solid color-mix(in oklab, var(--amata-tn-ink-strong) 35%, transparent);
+  border-radius: 3px;
+}
+.amata-tn__transit-date-input:focus-visible {
+  outline: 2px solid var(--amata-tn-ink-strong);
+  outline-offset: 2px;
+}
+.amata-tn__transit-note {
+  flex: 1 0 100%;
+  margin: 0;
+  font-size: 0.8rem;
+  color: var(--amata-tn-ink);
+}
+.amata-tn__transit-note[hidden] { display: none; }
+
+/* ---------------- tables ---------------- */
+
+/* a block inside a table: "Asteroidi", "Aspetti degli asteroidi" */
+.amata-tn-table tr.amata-tn-table__group th {
+  padding-top: 1.1rem;
+  font-family: var(--amata-tn-font-display);
+  font-size: 1rem;
+  color: var(--amata-tn-ink-strong);
+  border-bottom: 1px solid var(--amata-tn-line-strong);
+}
+.amata-tn-table__planet--asteroid .amata-tn-table__glyph { color: var(--amata-tn-violet); }
+.amata-tn-table__na { color: var(--amata-tn-ink); font-style: italic; font-size: 0.85rem; }
+@media (max-width: 640px) {
+  /* the colspan cell of an unavailable asteroid must not lose its 5th-column twin */
+  .amata-tn__positions-wrap .amata-tn-table td.amata-tn-table__na { display: table-cell; }
+}
+
+.amata-tn__transits-wrap[hidden] { display: none; }
+.amata-tn-transits { display: flex; flex-direction: column; gap: 0.5rem; }
+.amata-tn-transits__heading {
+  font-family: var(--amata-tn-font-display);
+  font-weight: 400;
+  font-size: 1.25rem;
+  color: var(--amata-tn-ink-strong);
+  margin: 0;
+  padding-bottom: 0.4rem;
+  border-bottom: 1px solid var(--amata-tn-line);
+}
+.amata-tn-transits__note { margin: 0; font-size: 0.8rem; color: var(--amata-tn-ink); }
+.amata-tn-transits__table .amata-tn-table__planet--transit .amata-tn-table__glyph { color: var(--amata-tn-transit-ink); }
+.amata-tn-transits__house { font-variant-numeric: tabular-nums; }
+@media (max-width: 400px) {
+  /* three columns on the smallest phones without a sideways scroll */
+  .amata-tn-transits__table { font-size: 0.8rem; }
+  .amata-tn-transits__table th,
+  .amata-tn-transits__table td { padding: 0.4rem 0.3rem; }
+  .amata-tn-transits__table .amata-tn-table__planet,
+  .amata-tn-transits__table .amata-tn-table__sign { gap: 0.3rem; }
+  .amata-tn-transits__table .amata-tn-table__glyph { width: 1.1rem; }
+}

@@ -1,0 +1,22 @@
+Swiss Ephemeris — notice (Amata Tema Natale plugin, from 0.8.1)
+
+The calculators of this plugin (birth chart, ascendant, couple compatibility) compute planetary positions
+with the Swiss Ephemeris by Astrodienst AG, compiled to WebAssembly by the npm package "swisseph-wasm".
+They are delivered to the visitor's browser in:
+
+  assets/wasm/swisseph.js, assets/wasm/swisseph.wasm, assets/wasm/swisseph.data
+  assets/dist/assets/swisseph.wasm
+  assets/dist/birth-chart.js, assets/dist/compat.js (the swisseph-wasm wrapper is compiled into them)
+
+Swiss Ephemeris
+  Copyright (C) 1997 - 2021 Astrodienst AG, Switzerland. All rights reserved.
+  Authors: Dieter Koch and Alois Treindl.
+  The Swiss Ephemeris is dual-licensed: under the GNU Affero General Public License (AGPL), version 3
+  or later, or under the Swiss Ephemeris Professional License sold by Astrodienst AG.
+  https://www.astro.com/swisseph/   https://www.gnu.org/licenses/agpl-3.0.html
+
+swisseph-wasm 0.0.5
+  Copyright (C) 2024 prolaxu. Licensed GPL-3.0-or-later: full text in GPL-3.0-swisseph-wasm.txt
+  (this folder). https://www.npmjs.com/package/swisseph-wasm
+
+This site uses the Swiss Ephemeris under the AGPL option.

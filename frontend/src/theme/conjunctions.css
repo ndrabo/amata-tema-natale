@@ -1,0 +1,62 @@
+/* 0.8.9 (task 3786): a fixed star's name links to Amata's article about it.
+   The name keeps its own colour (royal = accent, behenian = violet) and size; the link shows as a fine
+   underline. !important on colour for the reason given above .amata-tn-table__link in styles.css: the
+   calculator page's Elementor container paints every <a> inside it white at (0,3,1).
+   A separate file, imported by FixedStarAspectsTable.ts only, so the couple calculator's compat.css
+   (which imports styles.css) stays byte-identical. */
+.amata-tn-stars__name a.amata-tn-stars__link {
+  color: inherit !important;
+  font: inherit;
+  text-decoration: none;
+  border-bottom: 1px solid color-mix(in oklab, currentColor 45%, transparent);
+  transition: border-color 0.2s ease, color 0.2s ease;
+}
+.amata-tn-stars__name a.amata-tn-stars__link:hover,
+.amata-tn-stars__name a.amata-tn-stars__link:focus-visible {
+  color: var(--amata-tn-accent) !important;
+  border-bottom-color: currentColor;
+}
+@media (prefers-reduced-motion: reduce) {
+  .amata-tn-stars__name a.amata-tn-stars__link { transition: none; }
+}
+
+/* 0.8.9: with no birth time, one plain line under the deep-dive intro (why the cardini and the Moon have no
+   conjunction cards). The intro's own look, one step smaller, tucked under it. */
+.amata-tn__dd-intro + .amata-tn__dd-note {
+  margin: -1rem 0 1.6rem;
+  max-width: 46em;
+  color: var(--amata-tn-ink-muted);
+  font-size: clamp(0.8rem, 0.76rem + 0.15vw, 0.875rem);
+  line-height: 1.55;
+}
+
+/* 0.8.9 (QA L1): a conjunction card's orb sits on its own line under the heading, without the "· " the planet
+   cards' chip carries. Her headings are long ("Cupido congiunto a Urano"), so beside the title the chip wrapped
+   at some widths and opened its new line with a stray dot; one line of its own reads the same at every width. */
+.amata-tn__dd-head .amata-tn__dd-orb {
+  flex-basis: 100%;
+}
+.amata-tn__dd-head .amata-tn__dd-orb::before {
+  content: none;
+}
+
+/* 0.8.9: the static article index (outside .amata-tn, so the kit variables as in styles.css) gains two groups,
+   "Asteroidi" and "Stelle fisse", under the existing list: the index title's face, one step down. */
+.amata-tn-index .amata-tn-index__group-title {
+  margin: 1.5rem 0 0.7rem;
+  font-family: var(--e-global-typography-primary-font-family, 'DM Serif Display', Georgia, serif);
+  font-weight: 400;
+  font-size: clamp(1.05rem, 0.98rem + 0.45vw, 1.25rem);
+  line-height: 1.25;
+  color: var(--e-global-color-primary, #1B1A77);
+}
+
+/* 0.8.9: the print copy's sub-heading before the conjunction readings ("Asteroidi e stelle fisse"). It is a
+   .tnp-h2 (the data pages' approved section heading: accent rule + 17pt display title, print.css); here it only
+   sits in the text column like the placements and keeps a clear distance from the reading above it. */
+@media print {
+  .amata-tn-print .tnp-h2.tnp-readings__group {
+    padding-left: var(--tnp-margin-col);
+    margin-top: var(--tnp-gap-xl);
+  }
+}
